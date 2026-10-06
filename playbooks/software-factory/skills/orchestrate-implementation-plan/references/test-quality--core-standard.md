@@ -18,7 +18,7 @@ Reference existing acceptance where it exists; otherwise record the expectation 
 
 Distinguish conformance from characterization. A conformance test checks behavior against its authority. A characterization test deliberately pins existing behavior, for example before a refactor or while the contract is unknown; name it as such and do not claim it proves correctness. A bug's observed output is evidence of the failure, never the oracle for its fix.
 
-Once set, an expectation changes only through its owner. When a check fails, determine whether the implementation, the test, or the expectation is wrong. Updating expected values or snapshots to observed output, deleting or skipping cases, widening tolerances, catching broader errors, marking expected failures, adding retries, or changing exclusions is an acceptance change when it alters what the check protects: justify it against the authority, and revise the owning document when intended behavior changed. A later green run does not authorize the change. A new test failing on current code may reveal a defect: diagnose it against the authority before changing its assertion, and never keep only the generated tests passing on current code unless they are labeled characterization tests.
+Once set, an expectation changes only through its owner. When a check fails, determine whether the implementation, the test, or the expectation is wrong. Updating expected values or snapshots to observed output, deleting or skipping cases, widening tolerances, catching broader errors, marking expected failures, adding retries, or changing exclusions is an acceptance change when it alters what the check protects: justify it against the authority, and revise the owning document when intended behavior changed. A later green run does not authorize the change. A new test failing on current code may reveal a defect: diagnose it against the authority before changing its assertion, and never keep only the generated tests passing on current code unless labeled characterization tests, because that filter keeps bug-confirming tests.
 
 ### Derive assertions independently
 
@@ -68,7 +68,7 @@ Characterization tests and new tests for already-correct code cannot fail first 
 
 ### Keep tests maintainable
 
-Tests are maintained code. Keep each test's case, action, and expected outcome readable where it is written: move incidental setup into helpers or fixtures, but keep expected values visible rather than re-derived by builders or loops. A test protects one behavior, possibly through several assertions, and its name states that behavior and its condition. Smell flags such as Assertion Roulette prompt review, not splitting such a test.
+Tests are maintained code. Keep each test's case, action, and expected outcome readable where it is written: move incidental setup into helpers or fixtures, but keep expected values visible rather than re-derived by builders or loops. A test protects one behavior, possibly through several assertions, and its name states that behavior and its condition. Smell flags such as Assertion Roulette prompt review, not splitting, because smell detectors disagree widely.
 
 Replace or remove tests that duplicate stronger ones, pin incidental implementation, or claim protection they do not provide; a test that must change under a behavior-preserving refactor is coupled to the implementation. Add a test only when it protects a behavior or boundary that no existing check protects at comparable cost.
 

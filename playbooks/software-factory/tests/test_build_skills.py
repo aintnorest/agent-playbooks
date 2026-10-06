@@ -570,7 +570,6 @@ class BuildSkillsTests(unittest.TestCase):
                 self.assertIn(reference, bundle.files)
                 guidance = bundle.files[reference].decode("utf-8")
                 self.assertIn(sentinel, guidance)
-                self.assertNotIn("## Evidence", guidance)
                 self.assertIn(
                     "skill://" + name + "/references/" + reference.name,
                     bundle.files[bundle.output].decode("utf-8"),

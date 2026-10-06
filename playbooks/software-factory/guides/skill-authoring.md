@@ -175,11 +175,3 @@ Unverified limits:
 ```
 
 Adaptations may cover reasoning-effort controls, verbosity controls, supported message roles, assistant prefill, tool schemas, phase metadata, context ordering, structured output, or compaction.
-
-## Evidence and limits
-
-This guide adapts local synthesis in the public [Knowledge Base](https://github.com/aintnorest/knowledge-base), especially its pages on prompt contingency, prompt–model drift, model-aware harness design, answer engineering, multi-prompt evaluation, in-context learning, chain-of-thought prompting, and automatic prompt optimization. Those pages connect to underlying papers and vendor documentation. The repository is a research input, not a runtime dependency, and its claims retain the limits recorded in their dossiers.
-
-The drafting contract rejects universal prompting recipes, prestige personas as correctness mechanisms, and sophistication for its own sake. The review contract rejects prose preference, unsupported causal claims, and conclusions broader than the supplied evidence.
-
-No static guide can guarantee research completeness, model access, subagent isolation, reviewer independence, or skill performance. Current model behavior and vendor interfaces can change; project facts and explicit developer decisions remain authoritative.

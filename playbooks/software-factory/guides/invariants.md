@@ -50,11 +50,3 @@ Newtypes, private fields, and constructors that validate make enforcement struct
 ### Python
 
 Type hints, `TypedDict`, and plain dataclasses do not validate at runtime, and `NewType` is erased at runtime. Validation libraries enforce only on the construction path that runs them. Check decorators, middleware, and dependency-injection hooks that are meant to bind identity: a route or handler registered without them bypasses the check, and module-level or request-global state can carry one caller's identity into another's request.
-
-## Evidence and limits
-
-- [CWE-639, Authorization Bypass Through User-Controlled Key](https://cwe.mitre.org/data/definitions/639.html), describes authorization that "does not prevent one user from gaining access to another user's data or record by modifying the key value identifying the data"; [CWE-862, Missing Authorization](https://cwe.mitre.org/data/definitions/862.html), covers the omitted check. They classify weaknesses; they do not show that any project contains one.
-- The [OWASP Top 10 A01, Broken Access Control](https://owasp.org/Top10/A01_2021-Broken_Access_Control/), and the [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) recommend denying by default, validating permissions on every request, and ensuring lookup identifiers cannot be tampered with. They are web-application guidance; the checks transfer to other request, IPC, and sandbox boundaries by analogy.
-- [Parse, don't validate](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/) argues for making invalid states unrepresentable by checking once at construction; [Rust newtypes](https://doc.rust-lang.org/rust-by-example/generics/new_types.html), [TypeScript narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html), and Python's [`NewType`](https://docs.python.org/3/library/typing.html#typing.NewType) show what each language can and cannot enforce. They describe mechanisms, not whether a given boundary is sound.
-
-Static tracing cannot prove an invariant holds on paths through unavailable code, dynamic dispatch, runtime configuration, or external callers. Report the paths inspected, the enforcement found on each, and the paths left unverified.

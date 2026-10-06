@@ -39,11 +39,3 @@ Check workspace consumers, public crate API and downstream callers, `cfg` featur
 ### Python
 
 Inspect package exports (`__all__`, `__init__.py`), installed console/plugin entry points, and imports made by scripts, framework route discovery, and plugin or registry decorators. Follow `importlib`, `getattr`, and string-keyed dispatch to their configured names; direct import searches cannot find every dynamic consumer. Pytest can resolve fixtures by name from `conftest.py` without a direct import, and fixtures may be reached transitively or automatically. Distinguish test-only use from production API use while checking published import paths and unavailable downstream packages before retiring an alias.
-
-## Evidence and limits
-
-- The [TypeScript `noUnusedLocals` reference](https://www.typescriptlang.org/tsconfig/noUnusedLocals.html) describes diagnostics for unused local variables, not complete package-API or dynamic reachability. [Node's package entry point documentation](https://nodejs.org/api/packages.html#package-entry-points) describes exports for Node consumers, not every bundler or framework.
-- The [rustc `dead_code` lint](https://doc.rust-lang.org/rustc/lints/listing/warn-by-default.html#dead-code) identifies items in its compilation context; it cannot establish every downstream or alternate-configuration consumer.
-- The [Python entry points specification](https://packaging.python.org/en/latest/specifications/entry-points/) defines discoverable object references but does not show which application loads a particular plugin. Python's [`importlib.import_module`](https://docs.python.org/3/library/importlib.html#importlib.import_module) permits imports from runtime names; it does not establish which names this project supplies. [Pytest fixture availability](https://docs.pytest.org/en/stable/reference/fixtures.html#fixture-availability) explains name-based fixture access and `conftest.py` discovery, not whether a fixture is collected by this project's configured runs.
-
-No static search proves a symbol unused for every unseen consumer. Report confirmed reachability and the exact configurations and consumer classes not inspected.
