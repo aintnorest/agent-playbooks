@@ -45,7 +45,7 @@ Revoke only agent acceptances through `doc_approval`; developer approvals lapse 
 
 ### 2. Own a safe integration branch
 
-Before selecting or mutating the integration checkout, read and apply [safe integration branch](skill://orchestrate-fix/references/product-documentation-process--2-own-a-safe-integration-branch.md). Use the issue identity as the run name where the shared procedure refers to a plan name.
+Before mutating the session's integration checkout, read and apply [Git workflow](skill://orchestrate-fix/references/product-documentation-process--git-workflow.md) and [safe integration branch](skill://orchestrate-fix/references/product-documentation-process--2-own-a-safe-integration-branch.md). Use the issue identity as the run name where the shared procedure refers to a plan name.
 
 ### 3. Bound the fix and retain run state
 

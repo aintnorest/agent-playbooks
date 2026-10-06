@@ -15,6 +15,7 @@ Restore behavior already specified by governing documents for one known issue, a
 ## Reference guidance
 
 - [Safe integration branch](../guides/product-documentation-process.md#2-own-a-safe-integration-branch)
+- [Git workflow](../guides/product-documentation-process.md#git-workflow)
 - [Worktree creation and worker handoff](../guides/product-documentation-process.md#4-create-each-worktree-and-hand-off-bounded-work)
 - [Candidate acceptance and cleanup](../guides/product-documentation-process.md#5-validate-integrate-then-remove-the-worktree)
 - [Bounded repairs and design halts](../guides/product-documentation-process.md#6-handle-bounded-issues-halt-for-significant-design-changes)
@@ -45,7 +46,7 @@ Revoke only agent acceptances through `doc_approval`; developer approvals lapse 
 
 ### 2. Own a safe integration branch
 
-Before selecting or mutating the integration checkout, read and apply [safe integration branch](../guides/product-documentation-process.md#2-own-a-safe-integration-branch). Use the issue identity as the run name where the shared procedure refers to a plan name.
+Before mutating the session's integration checkout, read and apply [Git workflow](../guides/product-documentation-process.md#git-workflow) and [safe integration branch](../guides/product-documentation-process.md#2-own-a-safe-integration-branch). Use the issue identity as the run name where the shared procedure refers to a plan name.
 
 ### 3. Bound the fix and retain run state
 

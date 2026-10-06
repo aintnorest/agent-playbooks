@@ -68,3 +68,20 @@ test("run_check returns status and log for a single line exceeding transport cap
     rmSync(cwd, { recursive: true, force: true });
   }
 });
+
+test("run_check fails an exit-0 command whose full log lacks the expected evidence", async () => {
+  const cwd = mkdtempSync(join(tmpdir(), "playbook-expect-"));
+  const logs = [];
+  try {
+    for (const [output, status] of [["running 0 tests", "failed"], ["- 2 passed", "passed"]]) {
+      const result = await tool.execute("expect", { command: `printf '%s\\n' '${output}'`, cwd, expect: "^- [1-9][0-9]* passed" },
+        undefined, undefined, { cwd });
+      logs.push(result.details.logPath);
+      expect(result.isError).toBeUndefined();
+      expect({ status: result.details.status, exitCode: result.details.exitCode }).toEqual({ status, exitCode: 0 });
+    }
+  } finally {
+    for (const log of logs) if (log) unlinkSync(log);
+    rmSync(cwd, { recursive: true, force: true });
+  }
+});

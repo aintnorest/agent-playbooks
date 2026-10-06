@@ -17,6 +17,7 @@ Drive a consuming project's software factory from developer-selected scope throu
 - [Communication rules](../guides/communication-policy.md#rules)
 - [OMP developer requests and ask](../integrations/omp.md#developer-requests-and-omps-built-in-ask)
 - [Software factory integration](../integrations/omp.md#software-factory)
+- [Git workflow](../guides/product-documentation-process.md#git-workflow)
 - [Approvals](../guides/product-documentation-process.md#approvals)
 - [Document state and revision](../guides/product-documentation-process.md#document-state-and-revision)
 - [Independent review context](../guides/document-review.md#independent-review-context)
@@ -53,6 +54,8 @@ Before any developer-facing message, read and apply [communication rules](../gui
 ### 1. Establish or resume the consuming project
 
 Read repository instructions and relevant documents. Read [software factory integration](../integrations/omp.md#software-factory), [approvals](../guides/product-documentation-process.md#approvals), and [document state and revision](../guides/product-documentation-process.md#document-state-and-revision) before changing lifecycle or approval state. For a new project ask the developer to create `docs/user-approvals.json` containing `{}` to opt in; never edit either approvals file. For an existing consumer project follow the integration's opt-in/migration path before treating legacy gates as valid.
+
+Read [Git workflow](../guides/product-documentation-process.md#git-workflow) before repository changes, and include its workspace and remote-operation constraints in every mutating subagent handoff.
 
 Call `factory_status` and `review_ledger status` for this repository. Reconcile document-derived status and harness review history with preserved execution context; do not infer implementation completion or review rounds from documents. When status reports multiple unfinished features, render a decision and ask which to resume; do not exploit the hooks' ambiguity exception to choose silently.
 

@@ -13,6 +13,7 @@ let tool;
 let statusTool;
 let requestTool;
 let runsTool;
+let inheritedWorktreeRoot;
 
 function git(...args) {
   const result = spawnSync("git", args, { cwd: repo, encoding: "utf8" });
@@ -23,6 +24,8 @@ function git(...args) {
 }
 
 beforeEach(() => {
+  inheritedWorktreeRoot = process.env.OMP_WORKTREE_DIR;
+  delete process.env.OMP_WORKTREE_DIR;
   workspace = mkdtempSync(join(tmpdir(), "playbook-tool-test-"));
   repo = join(workspace, "repo");
   mkdirSync(repo);
@@ -58,6 +61,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  if (inheritedWorktreeRoot === undefined) delete process.env.OMP_WORKTREE_DIR;
+  else process.env.OMP_WORKTREE_DIR = inheritedWorktreeRoot;
   rmSync(workspace, { recursive: true, force: true });
 });
 
@@ -168,6 +173,27 @@ test("assigned candidate is checked in its recorded worktree through tool", asyn
     undefined, undefined, { cwd: repo });
   expect(rejected.isError).toBe(true);
   expect(rejected.details.stderr).toContain("must be <repo-root>/.worktrees");
+});
+
+test("assigned candidate uses external configured root from an external linked session", async () => {
+  const base = git("rev-parse", "HEAD");
+  const session = join(workspace, "session");
+  const worktreeRoot = join(workspace, "task-worktrees");
+  const worktree = join(worktreeRoot, "T02");
+  git("worktree", "add", "-q", "-b", "integration", session, base);
+  git("worktree", "add", "-q", "-b", "impl/T02", worktree, base);
+  const plan = join(repo, "implementation-plan.md");
+  writeFileSync(plan, readFileSync(plan, "utf8").trimEnd() +
+    `\n- Assigned worktree: ${worktree}\n- Assigned branch: impl/T02\n`);
+  process.env.OMP_WORKTREE_DIR = worktreeRoot;
+  const params = { mode: "protected-diff", plan, repo: session, base, head: base, task: "T02", worktreeRoot };
+  const accepted = await tool.execute("test", tool.parameters.parse(params), undefined, undefined, { cwd: session });
+  expect(accepted.isError).toBeUndefined();
+  expect(accepted.details.status).toBe("ok");
+  const wrongRoot = await tool.execute("test", { ...params, worktreeRoot: join(repo, ".worktrees") },
+    undefined, undefined, { cwd: session });
+  expect(wrongRoot.isError).toBe(true);
+  expect(wrongRoot.details.stderr).toContain("must be OMP_WORKTREE_DIR");
 });
 
 test("out-of-plan protected diff treats empty worktreeRoot as absent", async () => {

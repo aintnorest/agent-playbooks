@@ -1,10 +1,11 @@
-// Enabling this extension package exposes its sibling agents/ and skills/
-// directories and registers document checks, developer-request rendering,
-// agent-run collection, and bounded project verification.
+// Loading the package directory exposes its agents/ and skills/ capabilities.
+// Loading this file alone registers document checks, developer-request rendering,
+// agent-run collection, and bounded project verification, without those capabilities.
 // Scripts resolve from this extension's directory, independent of the workspace.
 
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
+import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import type { ExtensionAPI, ExtensionContext } from "@oh-my-pi/pi-coding-agent";
@@ -17,10 +18,12 @@ const checkRunner = fileURLToPath(new URL("./scripts/run-check.py", import.meta.
 const approvalProgram = fileURLToPath(new URL("./scripts/doc-approval.py", import.meta.url));
 const factoryProgram = fileURLToPath(new URL("./scripts/factory-status.py", import.meta.url));
 const ledgerProgram = fileURLToPath(new URL("./scripts/review-ledger.py", import.meta.url));
+const defaultBranchProgram = fileURLToPath(new URL("./scripts/check-default-branch.py", import.meta.url));
 const PLAYBOOK_VERSION = readFileSync(new URL("./VERSION", import.meta.url), "utf8").trim();
 const APPROVAL_REFUSAL = "Approval files are not edited directly. `docs/user-approvals.json` belongs to the developer: stop, render a developer request, and ask them to record approval; they can get the line to paste with `/playbook-hash <path>`. To accept or revoke a technical design or implementation plan, use `doc_approval`. Stopping here is the correct way to finish this turn, not a failure.";
 const LEDGER_ROOT = ".playbook/reviews";
 const LEDGER_REFUSAL = `Review ledgers under ${LEDGER_ROOT}/ are written only by the Playbook: review rounds are recorded when a review-doc-* reviewer is dispatched, and findings are decided, voided, or closed with \`review_ledger\`.`;
+const DEFAULT_BRANCH_REFUSAL = "Agents do not push to or merge into the repository's default branch. Push an explicitly named review branch and open a pull request instead. The developer authorizes the final merge by performing it themselves in their own shell or GitHub UI, outside agent tool calls. If the default branch or push target cannot be determined offline, this guard fails closed; ask the developer to establish the repository's local default-branch metadata.";
 // Bound each output stream independently; checkers have 120 seconds, runner timeout adds transport grace.
 const MAX_STREAM_BYTES = 16 * 1024 * 1024;
 const VALIDATOR_TIMEOUT_MS = 120_000;
@@ -45,7 +48,7 @@ function failure(mode: Mode, message: string, exitCode: number | null = null, st
 async function runValidator(args: string[], cwd: string, signal: AbortSignal | undefined, label: string, stdinPayload?: string, timeoutMs = VALIDATOR_TIMEOUT_MS): Promise<ValidatorResult> {
   if (signal?.aborted) return { stdout: "", stderr: "", exitCode: null, boundedFailure: `${label} aborted.` };
   return new Promise<ValidatorResult>((resolve, reject) => {
-    const child = spawn("python3", args, {
+    const child = spawn("python3", ["-B", ...args], {
       stdio: [stdinPayload === undefined ? "ignore" : "pipe", "pipe", "pipe"],
       cwd,
     });
@@ -421,6 +424,23 @@ export default function softwareFactory(pi: ExtensionAPI) {
         return { block: true, reason: APPROVAL_REFUSAL };
       }
       if (/\.playbook\/reviews/.test(text) && writes.test(text)) return { block: true, reason: LEDGER_REFUSAL };
+      if (/\b(?:git|gh)\b/.test(text) && /\b(?:push|pull|merge|merges)\b/.test(text)) {
+        try {
+          const requestedCwd = event.toolName === "bash" && typeof input.cwd === "string" ? input.cwd : "";
+          const home = process.env.HOME || homedir();
+          const expandedCwd = requestedCwd === "~" ? home
+            : requestedCwd.startsWith("~/") ? resolve(home, requestedCwd.slice(2)) : requestedCwd;
+          const cwd = expandedCwd ? resolve(ctx.cwd, expandedCwd) : ctx.cwd;
+          const result = await runValidator([defaultBranchProgram, "--cwd", cwd, "--kind", event.toolName],
+            ctx.cwd, undefined, "Default-branch guard", text);
+          const decision = JSON.parse(result.stdout);
+          if (result.exitCode !== 0 || result.boundedFailure || result.stderr.trim()
+            || !decision || typeof decision.blocked !== "boolean" || Object.keys(decision).length !== 1
+            || decision.blocked) return { block: true, reason: DEFAULT_BRANCH_REFUSAL };
+        } catch {
+          return { block: true, reason: DEFAULT_BRANCH_REFUSAL };
+        }
+      }
     }
     if (event.toolName === "task" && ctx.agent.kind === "main") {
       // The harness, not the orchestrator, records each document review round and enforces its gates.
@@ -534,15 +554,15 @@ export default function softwareFactory(pi: ExtensionAPI) {
   pi.registerTool({
     name: "check_implementation_plan",
     label: "Check Implementation Plan",
-    description: "Validate a plan with mode=check, read its task DAG with mode=json, or check a candidate's protected diff and assigned worktree with mode=protected-diff. For check/json pass only mode and plan; repo/base/head/task/worktreeRoot are protected-diff only. Reads only; never changes files.",
+    description: "Validate a plan with mode=check, read its task DAG with mode=json, or check a candidate's protected diff and assigned worktree with mode=protected-diff. Assigned worktrees use OMP_WORKTREE_DIR when set, otherwise the main root's Git-ignored .worktrees directory, resolved through Git's common directory. For check/json pass only mode and plan; repo/base/head/task/worktreeRoot are protected-diff only. Reads only; never changes files.",
     parameters: z.object({
       mode: z.enum(["check", "json", "protected-diff"]),
       plan: z.string(),
-      repo: z.string().nullable().optional().describe("Protected-diff only: required repository root; omit or null for check/json."),
+      repo: z.string().nullable().optional().describe("Protected-diff only: required Git checkout root (main or linked worktree); omit or null for check/json."),
       base: z.string().nullable().optional().describe("Protected-diff only: required base revision; omit or null for check/json."),
       head: z.string().nullable().optional().describe("Protected-diff only: required candidate revision; omit or null for check/json."),
       task: z.string().nullable().optional().describe("Protected-diff only: optional task ID; null means absent, but supplied empty string is rejected in protected-diff."),
-      worktreeRoot: z.string().nullable().optional().describe("Protected-diff only: required <repo-root>/.worktrees for assigned candidates."),
+      worktreeRoot: z.string().nullable().optional().describe("Protected-diff only: required absolute OMP_WORKTREE_DIR when set, otherwise <main-root>/.worktrees, for assigned candidates."),
     }),
     async execute(_toolCallId, params, signal, _onUpdate, ctx) {
       const { mode, plan, repo, base, head, task, worktreeRoot } = params;
@@ -737,12 +757,13 @@ export default function softwareFactory(pi: ExtensionAPI) {
   pi.registerTool({
     name: "run_check",
     label: "Run Check",
-    description: "Run one foreground project shell command with bash pipefail in cwd, with a timeout. Returns passed/failed/timed-out/unavailable, true exitCode, duration in seconds, last tailLines lines (maximum 64 KiB), and full combined stdout/stderr log outside the repo. Leftover background processes are killed and fail the gate. Unavailable means not verified, not a task-code failure; never merge on it. Project commands may write project files.",
+    description: "Run one foreground project shell command with bash pipefail in cwd, with a timeout. Returns passed/failed/timed-out/unavailable, true exitCode, duration in seconds, last tailLines lines (maximum 64 KiB), and full combined stdout/stderr log outside the repo. Leftover background processes are killed and fail the gate. With expect, an exit-0 command passes only if its full log matches that evidence. Unavailable means not verified, not a task-code failure; never merge on it. Project commands may write project files.",
     parameters: z.object({
       command: z.string(),
       cwd: z.string(),
       timeout: z.union([z.number(), z.literal("")]).nullable().optional().describe("Positive seconds, maximum 3600; absent defaults to 120."),
       tailLines: z.union([z.number(), z.literal("")]).nullable().optional().describe("Last 0–1000 lines; absent defaults to 40."),
+      expect: z.string().nullable().optional().describe("Python regular expression (multiline) the full log must match for an exit-0 command to pass; otherwise it fails as not verified. Supply it when a test command selects tests by name, path, or filter: some runners exit 0 when nothing matches."),
     }).strict(),
     async execute(_toolCallId, params, signal, _onUpdate, ctx) {
       const timeout = params.timeout == null || params.timeout === "" ? 120 : params.timeout;
@@ -752,8 +773,10 @@ export default function softwareFactory(pi: ExtensionAPI) {
         return failure("check", "Run check requires command, cwd, timeout in (0, 3600], and integer tailLines in [0, 1000].");
       }
       try {
-        const result = await runValidator([checkRunner, "--command", params.command, "--cwd", params.cwd,
-          "--timeout", String(timeout), "--tail-lines", String(tailLines)], ctx.cwd, signal, "Check runner",
+        const args = [checkRunner, "--command", params.command, "--cwd", params.cwd,
+          "--timeout", String(timeout), "--tail-lines", String(tailLines)];
+        if (params.expect) args.push(`--expect=${params.expect}`);
+        const result = await runValidator(args, ctx.cwd, signal, "Check runner",
           undefined, (timeout + 5) * 1000);
         if (result.boundedFailure || result.exitCode !== 0 || result.stderr.trim()) {
           const error = failure("check", result.boundedFailure || result.stderr || "Check runner failed.", result.exitCode, result.stderr, result.stdout);

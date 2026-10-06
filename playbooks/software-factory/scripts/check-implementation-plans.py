@@ -10,6 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
+sys.dont_write_bytecode = True
 from git_environment import clean_git_environment
 
 
@@ -281,6 +282,7 @@ def protected_diff(tasks: List[dict], repo: Path, base: str, head: str,
         root = git(repo, "rev-parse", "--show-toplevel")
         if Path(root).resolve() != repo.resolve():
             return [(1, "--repo must name the Git repository root")]
+        main_root = Path(git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir")).resolve().parent
         revisions = [git(repo, "rev-parse", "--verify", "--end-of-options", name + "^{commit}")
                      for name in (base, head)]
         changed = subprocess.run(
@@ -300,18 +302,26 @@ def protected_diff(tasks: List[dict], repo: Path, base: str, head: str,
         location = Path(assignment["Assigned worktree"])
         if worktree_root is None:
             return [(selected["line"], "assigned task requires --worktree-root")]
+        configured_root = os.environ.get("OMP_WORKTREE_DIR") or None
+        expected_root = Path(configured_root) if configured_root else main_root / ".worktrees"
+        if not expected_root.is_absolute():
+            return [(selected["line"], "OMP_WORKTREE_DIR must be absolute")]
         permitted = worktree_root.resolve()
-        expected_root = repo.resolve() / ".worktrees"
         actual = location.resolve()
-        if not worktree_root.is_absolute() or permitted != expected_root:
-            return [(selected["line"], "--worktree-root must be <repo-root>/.worktrees")]
+        if not worktree_root.is_absolute() or permitted != expected_root.resolve():
+            expected_label = "OMP_WORKTREE_DIR" if configured_root else "<repo-root>/.worktrees"
+            return [(selected["line"], "--worktree-root must be " + expected_label)]
         if actual == permitted or permitted not in actual.parents:
             return [(selected["line"], "assigned worktree is outside --worktree-root")]
         try:
-            if subprocess.run(["git", "--no-optional-locks", "-C", str(repo), "check-ignore", "-q", "--",
-                               str(repo / ".worktrees")], capture_output=True, env=clean_git_environment()).returncode:
+            if permitted == (main_root / ".worktrees").resolve() and subprocess.run(
+                    ["git", "--no-optional-locks", "-C", str(main_root), "check-ignore", "-q", "--",
+                     str(permitted)], capture_output=True, env=clean_git_environment()).returncode:
                 return [(selected["line"], "<repo-root>/.worktrees/ is not ignored by Git")]
-            if actual not in registered_worktrees(repo):
+            worktrees = registered_worktrees(repo)
+            if any(parent != main_root and parent in actual.parents for parent in worktrees):
+                return [(selected["line"], "assigned worktree is nested inside another linked worktree")]
+            if actual not in worktrees:
                 return [(selected["line"], "assigned worktree is not registered")]
             if git(location, "symbolic-ref", "--quiet", "--short", "HEAD") != assignment["Assigned branch"]:
                 return [(selected["line"], "assigned worktree branch differs from plan")]
@@ -344,11 +354,11 @@ def main(arguments: Optional[Sequence[str]] = None) -> int:
     mode.add_argument("--json", action="store_true", help="emit parsed tasks as JSON when valid")
     mode.add_argument("--protected-diff", metavar="PLAN", type=Path,
                       help="check a candidate Git diff against protected files")
-    parser.add_argument("--repo", type=Path, help="Git repository root")
+    parser.add_argument("--repo", type=Path, help="Git checkout root (main or linked worktree)")
     parser.add_argument("--base", help="base commit")
     parser.add_argument("--head", help="candidate commit")
     parser.add_argument("--task", help="plan task ID whose own protected files may change (omit for non-task candidates)")
-    parser.add_argument("--worktree-root", type=Path, help="required <repo-root>/.worktrees for assigned candidates")
+    parser.add_argument("--worktree-root", type=Path, help="required OMP_WORKTREE_DIR when set, otherwise <main-root>/.worktrees, for assigned candidates")
     parser.add_argument("paths", nargs="*", type=Path, help="implementation-plan Markdown files")
     args = parser.parse_args(arguments)
     diff_flags = (args.repo, args.base, args.head)

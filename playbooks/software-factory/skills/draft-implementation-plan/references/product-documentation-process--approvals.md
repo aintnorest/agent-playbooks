@@ -3,7 +3,7 @@ Source: guides/product-documentation-process.md#approvals
 
 ### Approvals
 
-`docs/user-approvals.json` holds developer approvals; its existence opts the repository into factory enforcement, and factory hooks are inert without it. Only the developer creates or edits this file, by hand. It is a JSON object mapping repository-relative forward-slash document paths to 64-lowercase-hex body hashes; `{}` is valid. `docs/agent-approvals.json` holds agent acceptances in a JSON object mapping paths to exactly `{"hash": "<64 lowercase hex>", "evidence": "<non-empty text>"}`. A missing agent file means no acceptances.
+`docs/user-approvals.json` holds developer approvals; its existence opts the repository into factory enforcement, and factory hooks are inert without it. Only the developer creates or edits this file, by hand or through a supervising environment acting on their action outside the session. It is a JSON object mapping repository-relative forward-slash document paths to 64-lowercase-hex body hashes; `{}` is valid. `docs/agent-approvals.json` holds agent acceptances in a JSON object mapping paths to exactly `{"hash": "<64 lowercase hex>", "evidence": "<non-empty text>"}`. A missing agent file means no acceptances.
 
 | Document type | Gate | Record location |
 | --- | --- | --- |

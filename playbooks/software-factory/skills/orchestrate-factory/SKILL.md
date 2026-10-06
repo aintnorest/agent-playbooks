@@ -39,6 +39,8 @@ Before any developer-facing message, read and apply [communication rules](skill:
 
 Read repository instructions and relevant documents. Read [software factory integration](skill://orchestrate-factory/references/omp--software-factory.md), [approvals](skill://orchestrate-factory/references/product-documentation-process--approvals.md), and [document state and revision](skill://orchestrate-factory/references/product-documentation-process--document-state-and-revision.md) before changing lifecycle or approval state. For a new project ask the developer to create `docs/user-approvals.json` containing `{}` to opt in; never edit either approvals file. For an existing consumer project follow the integration's opt-in/migration path before treating legacy gates as valid.
 
+Read [Git workflow](skill://orchestrate-factory/references/product-documentation-process--git-workflow.md) before repository changes, and include its workspace and remote-operation constraints in every mutating subagent handoff.
+
 Call `factory_status` and `review_ledger status` for this repository. Reconcile document-derived status and harness review history with preserved execution context; do not infer implementation completion or review rounds from documents. When status reports multiple unfinished features, render a decision and ask which to resume; do not exploit the hooks' ambiguity exception to choose silently.
 
 **Complete when:** the consuming project is opted in, its valid gates and unfinished work are known, and either a feature is selected for continuation or step 3 is next. Missing prerequisites end this turn with a rendered actionable request, not invented state.

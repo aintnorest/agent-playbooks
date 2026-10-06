@@ -20,6 +20,7 @@ Execute an existing active `implementation-plan.md` against its active design, p
 - [Reference rules](../guides/product-documentation-process.md#reference-rules)
 - [Communication rules](../guides/communication-policy.md#rules)
 - [OMP developer requests and ask](../integrations/omp.md#developer-requests-and-omps-built-in-ask)
+- [Git workflow](../guides/product-documentation-process.md#git-workflow)
 - [Safe integration branch](../guides/product-documentation-process.md#2-own-a-safe-integration-branch)
 - [Worktree creation and worker handoff](../guides/product-documentation-process.md#4-create-each-worktree-and-hand-off-bounded-work)
 - [Candidate acceptance and cleanup](../guides/product-documentation-process.md#5-validate-integrate-then-remove-the-worktree)
@@ -31,7 +32,7 @@ Execute an existing active `implementation-plan.md` against its active design, p
 ## Inputs
 
 - Repository path, active implementation-plan path, and its active Technical Design Document (TDD) and applicable active system design.
-- Optional integration branch, base branch or commit, concurrency limit, and execution constraints.
+- Optional integration identity (must match the session's checkout and branch), base branch or commit, concurrency limit, and execution constraints.
 - For a continuation: prior run state, branch and worktree identities, completed-task evidence, and unresolved decisions.
 - The `doc_approval`, `check_implementation_plan`, and `check_doc_status` tools; the validators are resolved relative to the Playbook extension directory.
 
@@ -55,7 +56,7 @@ You may inspect, dispatch, stop workers, manage Git and run metadata, validate, 
 
 ### 2. Own a safe integration branch
 
-After context and approval gates pass, read [safe integration branch](../guides/product-documentation-process.md#2-own-a-safe-integration-branch) before selecting or mutating the integration checkout.
+After context and approval gates pass, read [Git workflow](../guides/product-documentation-process.md#git-workflow) and [safe integration branch](../guides/product-documentation-process.md#2-own-a-safe-integration-branch) before mutating the session's integration checkout.
 
 ### 3. Schedule the plan and retain run state
 

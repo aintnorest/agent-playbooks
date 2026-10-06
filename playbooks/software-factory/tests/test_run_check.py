@@ -87,3 +87,30 @@ class RunCheckTests(unittest.TestCase):
             self.assertEqual(log.read_text(), 'external')
         finally:
             log.unlink()
+
+    def test_expected_evidence_gates_exit_zero_on_the_full_log(self):
+        cargo = r'test result: ok\. [1-9][0-9]* passed'
+        zero = "printf 'running 0 tests\\ntest result: ok. 0 passed; 0 failed; 1 filtered out\\n'"
+        ran = "printf 'test result: ok. 3 passed; 0 failed\\n'; printf 'line %s\\n' 1 2 3"
+        with tempfile.TemporaryDirectory() as directory:
+            for command, expected, code in [(zero, 'failed', 0), (ran, 'passed', 0),
+                                            (ran + '; exit 3', 'failed', 3)]:
+                with self.subTest(command=command):
+                    report = json.loads(subprocess.check_output([sys.executable, str(SCRIPT), '--command', command,
+                                       '--cwd', directory, '--tail-lines', '1', '--expect', cargo], text=True, timeout=5))
+                    try:
+                        self.assertEqual((report['status'], report['exitCode']), (expected, code))
+                        if command == zero:
+                            self.assertIn('expected evidence', report['message'])
+                    finally:
+                        Path(report['logPath']).unlink()
+
+    def test_invalid_expected_evidence_is_rejected_before_the_command_runs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            marker = Path(directory) / 'ran'
+            result = subprocess.run([sys.executable, str(SCRIPT), '--command', f'touch {marker}',
+                                     '--cwd', directory, '--expect', '('], capture_output=True, text=True, timeout=5)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn('expect', result.stderr)
+            self.assertEqual(result.stdout, '')
+            self.assertFalse(marker.exists())

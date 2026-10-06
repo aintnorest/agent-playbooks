@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import * as zod from "@oh-my-pi/omptype/zod";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import softwareFactory from "../omp-extension.ts";
@@ -325,3 +326,33 @@ test("missing upstream document refusals and status use accurate wording and sin
   expect(status.systemPrompt).toContain(`next=Create ${vision}. Use review_ledger status`);
   expect(status.systemPrompt).not.toContain("..");
 });
+
+test("default-branch hook fails closed for every checker failure envelope", async () => {
+  execFileSync("git", ["-C", repo, "init", "-q", "-b", "main"]);
+  execFileSync("git", ["-C", repo, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+    "commit", "-q", "--allow-empty", "-m", "base"]);
+  const python = execFileSync("python3", ["-c", "import sys; print(sys.executable)"], { encoding: "utf8" }).trim();
+  const originalPath = process.env.PATH, bin = join(repo, "bin"), shim = join(bin, "python3");
+  mkdirSync(bin);
+  const cases = {
+    "non-zero exit": 'print(\'{"blocked": false}\'); sys.exit(1)',
+    "bounded output failure": 'sys.stdout.write(\'{"blocked": false}\' + " " * (17 * 1024 * 1024))',
+    "stderr output": 'print(\'{"blocked": false}\'); print("unexpected warning", file=sys.stderr)',
+    "malformed JSON": 'print("not JSON")',
+    "extra keys": 'print(\'{"blocked": false, "extra": true}\')',
+  };
+  try {
+    let reason;
+    for (const [scenario, body] of Object.entries(cases)) {
+      writeFileSync(shim, `#!${python}\nimport sys\nsys.stdin.read()\n${body}\n`);
+      chmodSync(shim, 0o755);
+      process.env.PATH = `${bin}:${originalPath}`;
+      const refusal = await call("bash", { command: "git push origin HEAD:review/topic" });
+      expect(refusal?.block, scenario).toBe(true);
+      reason ??= refusal.reason;
+      expect(refusal.reason, scenario).toBe(reason);
+    }
+    writeFileSync(shim, `#!${python}\nimport sys\nsys.stdin.read()\nprint('{"blocked": false}')\n`);
+    expect(await call("bash", { command: "git push origin HEAD:review/topic" })).toBeUndefined();
+  } finally { process.env.PATH = originalPath; }
+}, 15_000);

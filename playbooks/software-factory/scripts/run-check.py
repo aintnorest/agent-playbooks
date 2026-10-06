@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
-"""Run a foreground project command with pipefail, bounded time, and an external log."""
+"""Run a foreground project command with pipefail, bounded time, an external log, and optional expected log evidence."""
 import argparse
 import json
 import math
 import os
+import re
 from pathlib import Path
 import signal
 import subprocess
 import tempfile
 import time
+import sys
+sys.dont_write_bytecode = True
 from git_environment import clean_git_environment
 
 MAX_TAIL_BYTES = 64 * 1024
 
 
-def run(command, cwd, timeout=120, tail_lines=40):
+def run(command, cwd, timeout=120, tail_lines=40, expect=None):
+    try:
+        evidence = re.compile(expect, re.MULTILINE) if expect else None
+    except re.error as error:
+        raise ValueError(f'expect is not a valid regular expression: {error}') from error
     started = time.monotonic()
     workspace = Path(cwd).resolve()
     # Ignore repository-controlled TMPDIR, including a cwd that is /tmp itself.
@@ -78,6 +85,13 @@ def run(command, cwd, timeout=120, tail_lines=40):
                 log.write((message + '\n').encode())
     finally:
         signal.signal(signal.SIGTERM, previous_handler)
+    if evidence is not None and status == 'passed':
+        # Some runners exit 0 when a filter selects nothing; only the log can show tests ran.
+        with open(log_path, 'rb') as stream:
+            found = evidence.search(stream.read().decode('utf-8', errors='replace'))
+        if not found:
+            status = 'failed'
+            message = f'Command exited 0 but the full log has no match for expected evidence `{expect}`; not verified.'
     with open(log_path, 'rb') as stream:
         stream.seek(0, os.SEEK_END)
         stream.seek(max(0, stream.tell() - MAX_TAIL_BYTES))
@@ -94,11 +108,12 @@ def main():
     parser.add_argument('--cwd', required=True)
     parser.add_argument('--timeout', type=float, default=120)
     parser.add_argument('--tail-lines', type=int, default=40)
+    parser.add_argument('--expect', help='Regular expression (multiline) the full log must match for an exit-0 command to pass.')
     args = parser.parse_args()
     if not args.command.strip() or not math.isfinite(args.timeout) or not 0 < args.timeout <= 3600 or not 0 <= args.tail_lines <= 1000:
         parser.error('command must be non-empty, timeout in (0, 3600], and tail-lines between 0 and 1000')
     try:
-        report = run(args.command, args.cwd, args.timeout, args.tail_lines)
+        report = run(args.command, args.cwd, args.timeout, args.tail_lines, args.expect)
     except ValueError as error:
         parser.error(str(error))
     print(json.dumps(report))

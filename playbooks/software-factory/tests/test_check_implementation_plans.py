@@ -348,7 +348,8 @@ class CheckImplementationPlansTests(unittest.TestCase):
             return subprocess.run([sys.executable, str(VALIDATOR), "--protected-diff", str(plan),
                                    "--repo", str(repository), "--base", start, "--head", candidate,
                                    "--task", "T01", "--worktree-root", str(root)],
-                                  capture_output=True, text=True, check=False)
+                                  capture_output=True, text=True, check=False,
+                                  env=dict(os.environ, OMP_WORKTREE_DIR=""))
         index = Path(git("rev-parse", "--path-format=absolute", "--git-path", "index", cwd=location))
         # Identical content with stale cached stat info makes ordinary status refresh the index.
         tracked = location / "output.txt"
@@ -400,6 +401,60 @@ class CheckImplementationPlansTests(unittest.TestCase):
         (location / "nested" / "tracked.txt").write_text("original\n", encoding="utf-8")
         git("branch", "-m", "impl/renamed", cwd=location)
         self.assertIn("branch differs", check(candidate=submodule_head).stderr)
+
+    def test_external_worktree_root_from_linked_session_and_nested_rejection(self):
+        repository = self.path.parent / "main"
+        repository.mkdir()
+        def git(*args, cwd=repository):
+            return subprocess.run(["git", "-C", str(cwd), *args], check=True,
+                                  capture_output=True, text=True).stdout.strip()
+        git("init", "-q")
+        git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+            "commit", "-q", "--allow-empty", "-m", "base")
+        base = git("rev-parse", "HEAD")
+        session = self.path.parent / "session"
+        root = self.path.parent / "external-tasks"
+        location = root / "T01"
+        git("worktree", "add", "-q", "-b", "integration", str(session), base)
+        git("worktree", "add", "-q", "-b", "impl/T01", str(location), base)
+        self.path.write_text(task("T01") +
+                             f"- Assigned worktree: {location}\n- Assigned branch: impl/T01\n",
+                             encoding="utf-8")
+        environment = dict(os.environ, OMP_WORKTREE_DIR=str(root))
+        def check(worktree_root=root, env=environment, repo=session):
+            return subprocess.run([sys.executable, str(VALIDATOR), "--protected-diff", str(self.path),
+                                   "--repo", str(repo), "--base", base, "--head", base,
+                                   "--task", "T01", "--worktree-root", str(worktree_root)],
+                                  cwd=session, env=env, capture_output=True, text=True)
+        # No ignore file exists; only the main checkout's fallback needs one.
+        result = check()
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "", ""))
+        self.assertEqual(check(repo=location).returncode, 0)
+        self.assertIn("must be OMP_WORKTREE_DIR", check(repository / ".worktrees").stderr)
+        without_override = dict(os.environ, OMP_WORKTREE_DIR="")
+        self.assertIn("must be <repo-root>/.worktrees", check(env=without_override).stderr)
+        self.assertIn("OMP_WORKTREE_DIR must be absolute",
+                      check(env=dict(os.environ, OMP_WORKTREE_DIR="relative")).stderr)
+        # An override pointing at the historical in-repo location still needs Git ignore.
+        in_repo = repository / ".worktrees" / "T02"
+        git("worktree", "add", "-q", "-b", "impl/T02", str(in_repo), base)
+        self.path.write_text(task("T01") +
+                             f"- Assigned worktree: {in_repo}\n- Assigned branch: impl/T02\n",
+                             encoding="utf-8")
+        self.assertIn("not ignored by Git", check(repository / ".worktrees",
+                      dict(os.environ, OMP_WORKTREE_DIR=str(repository / ".worktrees"))).stderr)
+        (repository / ".gitignore").write_text(".worktrees/\n", encoding="utf-8")
+        result = check(repository / ".worktrees", without_override)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        # A nested linked worktree is refused even when registered and within the override.
+        nested_root = session / "tasks"
+        nested = nested_root / "T03"
+        git("worktree", "add", "-q", "-b", "impl/T03", str(nested), base)
+        self.path.write_text(task("T01") +
+                             f"- Assigned worktree: {nested}\n- Assigned branch: impl/T03\n",
+                             encoding="utf-8")
+        self.assertIn("nested inside", check(nested_root,
+                      dict(os.environ, OMP_WORKTREE_DIR=str(nested_root))).stderr)
 
     def test_registered_worktree_paths_preserve_embedded_newlines(self):
         repository = self.path.with_name("newline-repo")

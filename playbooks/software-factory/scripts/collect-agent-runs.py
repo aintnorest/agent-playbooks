@@ -13,6 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+sys.dont_write_bytecode = True
 from git_environment import clean_git_environment
 
 

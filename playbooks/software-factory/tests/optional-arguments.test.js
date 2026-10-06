@@ -78,4 +78,5 @@ test("all registered tools treat every schema-optional empty argument as absent"
     process.env.HOME = home;
     rmSync(directory, { recursive: true, force: true });
   }
-}, 30_000);
+// About 125 real program runs at roughly 0.3 s of Python startup each.
+}, 90_000);
