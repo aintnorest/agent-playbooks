@@ -26,6 +26,7 @@ Execute an existing active `implementation-plan.md` against its active design, p
 - [Candidate acceptance and cleanup](../guides/product-documentation-process.md#5-validate-integrate-then-remove-the-worktree)
 - [Bounded repairs and design halts](../guides/product-documentation-process.md#6-handle-bounded-issues-halt-for-significant-design-changes)
 - [Complete-branch verification and delivery](../guides/product-documentation-process.md#7-verify-the-complete-branch-and-deliver-it)
+- [Product validation and completion](../guides/product-documentation-process.md#11-validate-and-close-the-milestone)
 - [Post-integration review cycle](../guides/code-review.md#review-cycle)
 - [Test quality core standard](../guides/test-quality.md#core-standard)
 
@@ -97,8 +98,8 @@ At completion, return one work-up:
 
 - **Delivered:** integration branch, checkout path, final commit, source plan/design revisions, and completed or blocked task IDs with their outcomes.
 - **How it went:** meaningful corrections, rejected/reworked candidates, all TDD deviations, review-cycle outcomes and next-round rationale, and any remaining risks; omit routine dispatch history.
-- **Validation evidence:** checks and surface exercises you actually ran, their results and tested commit, with failures or skips distinguished from passes.
-- **Your validation steps:** exact checkout/location, setup, prerequisites/configuration names without secrets, commands/UI actions, and expected observations. Distinguish exercised steps from developer-environment steps; retain your own acceptance obligations.
+- **Validation evidence:** checks and surface exercises you actually ran, their results and tested commit, with failures or skips distinguished from passes. Read [product validation and completion](../guides/product-documentation-process.md#11-validate-and-close-the-milestone); include its per-requirement evidence table and three separate result lines.
+- **Your validation steps:** PRD requirement IDs and acceptance intent in product terms, not TDD scenario names or code; exact checkout/location, setup, prerequisites/configuration names without secrets, commands/UI actions, and expected observations. Name the requirements each developer-only step covers. Distinguish exercised steps from developer-environment steps; retain your own acceptance obligations.
 - **Handoff state:** worktree/branch cleanup, retained paths and reasons, and pushes or merges outside integration (neither by default).
 
 Quote exercised commands verbatim; label unexercised setup/manual steps. Preserve retrievable evidence and the deviation ledger after worktree removal. Include non-empty `Caveats / needs your call` for unresolved decisions or skipped verification; the caller owns any developer-facing request.

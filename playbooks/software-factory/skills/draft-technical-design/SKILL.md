@@ -42,7 +42,7 @@ Make the entry point, coordinating owner or ownership rule, major steps, branch 
 Keep traces at component, interface, and state-boundary level, not every function call. A short sequence is sufficient for straightforward work; use a diagram or state-transition table when it makes branching or asynchronous interaction clearer. No particular heading or diagram is required. Reference existing contracts and acceptance rather than duplicating their normative definitions.
 ## Behavioral acceptance
 
-For the full-feature workflow, Gherkin is the conscious default and normative home for behavior observable through a technical design's boundary. Choose an alternate notation only when it communicates that behavior more precisely, such as a state-transition table for a stateful protocol. Record why the alternate is clearer and keep all normative observable acceptance for that behavior in that single authoritative home; do not maintain an equivalent acceptance list beside it.
+For the full-feature workflow, Gherkin is the conscious default and normative home for agent-owned refinements of PRD acceptance intent observable through a technical design's boundary. Trace each scenario to its PRD requirement; scenarios cannot replace or weaken the developer-owned acceptance standard. Choose an alternate notation only when it communicates that behavior more precisely, such as a state-transition table for a stateful protocol. Record why the alternate is clearer and keep all normative observable acceptance for that behavior in that single authoritative home; do not maintain an equivalent acceptance list beside it.
 
 ```gherkin
 @EXPORT-001
@@ -133,6 +133,8 @@ Use this form for a meaningful design choice:
 > We choose Option A over Option B because we prioritize Advantage X at the accepted cost of Disadvantage Y.
 
 Use `[NEEDS YOUR CALL]` for consequential choices still awaiting the developer's input or unfinished research. Identify recommendations as proposals, not settled facts; the tag does not approve the whole document. Do not hide a cost because one option is common or modern, and do not invent competing options for choices without a meaningful tradeoff.
+
+For an open decision about observable behavior, give one concrete situation with alternative outcomes: “Given X, when Y: outcome A or outcome B?” Name the assumption behind each outcome so the developer can distinguish the choices.
 ## Non-goals and boundaries
 
 For every document type that has non-goals or boundaries, keep them inside the scope the document commits to. Name only what a reader could reasonably expect that scope to include but the document intentionally excludes. Listing things nobody would expect adds nothing.
@@ -170,6 +172,7 @@ Revoke only agent acceptances through `doc_approval`; developer approvals lapse 
    When using a feature-notes section as source material, read [feature notes](skill://draft-technical-design/references/product-documentation-process--feature-notes.md) before relating it to the TDD.
 2. Bound the design to the requested small feature or slice. Identify a consequential boundary or exit-state ambiguity without silently substituting another document.
 3. Ask only questions that change the local boundary, entry/exit state, failures, data or control flow, interface, transition, security or operational assumption, tradeoff, acceptance, verification, or handoff. Mark consequential unknowns `[NEEDS YOUR CALL]` or as unresolved prerequisites; never imply approval.
+   For a behavioral unknown, apply state tradeoffs (see included section "State tradeoffs rather than declaring a best choice"): give the concrete situation, alternative observable outcomes, and each outcome's assumption.
    When a consequential local choice remains unresolved, read [decisions](skill://draft-technical-design/references/product-documentation-process--decisions.md) before marking it open.
 4. Reference parent requirement IDs and shared system rules instead of copying them. Define local non-goals, entry and exit state, rejected inputs and failures, concrete data flow, interfaces and schemas, transitions or transaction boundaries, security/operational assumptions, meaningful tradeoffs, observable acceptance, technical contracts and verification, and the next-slice handoff when applicable.
 5. Give real mechanisms, representations, ownership transfer, durability, rollback, and dependency failure, retry, cleanup, or repair ownership where applicable. State meaningful contracts with preconditions, postconditions, invariants, partial-failure behavior, and verification criteria; use concise RFC 2119 obligations where a full contract is not useful.

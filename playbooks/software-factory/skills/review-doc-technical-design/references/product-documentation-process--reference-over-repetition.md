@@ -13,10 +13,10 @@ Use this rule whenever information could appear in more than one document:
 - A roadmap holds product ideas until they are ready for a document, the features in progress, and the log of finished features.
 - Feature notes hold material for a feature's documents that are not drafted yet, until those documents exist.
 - A system architecture document owns system-wide technical foundations — implementation language, frameworks, repository structure, tooling, and cross-cutting technical conventions — and the system-wide technical decisions that produced them.
-- A Product Requirements Document owns requirement wording.
+- A Product Requirements Document owns requirement wording and product-level acceptance intent: the developer-owned acceptance standard.
 - A system design owns feature-wide architecture, shared invariants, and decisions that span more than one slice of its feature.
 - A technical design owns slice-local interfaces, technical decisions, and their rationale.
-- The technical design's behavioral acceptance (see included section "Behavioral acceptance") owns observable scenarios, whether expressed in Gherkin or a justified alternative.
+- The technical design's behavioral acceptance (see included section "Behavioral acceptance") holds agent-owned observable scenarios, whether expressed in Gherkin or a justified alternative; they refine and must trace to the PRD's acceptance intent.
 - Technical contracts own internal preconditions, postconditions, and invariants.
 - An implementation plan owns task dependencies and work order.
 - Code tests own executable proof.

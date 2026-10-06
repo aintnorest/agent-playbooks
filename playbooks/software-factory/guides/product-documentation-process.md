@@ -466,10 +466,10 @@ Use this rule whenever information could appear in more than one document:
 - A roadmap holds product ideas until they are ready for a document, the features in progress, and the log of finished features.
 - Feature notes hold material for a feature's documents that are not drafted yet, until those documents exist.
 - A system architecture document owns system-wide technical foundations — implementation language, frameworks, repository structure, tooling, and cross-cutting technical conventions — and the system-wide technical decisions that produced them.
-- A Product Requirements Document owns requirement wording.
+- A Product Requirements Document owns requirement wording and product-level acceptance intent: the developer-owned acceptance standard.
 - A system design owns feature-wide architecture, shared invariants, and decisions that span more than one slice of its feature.
 - A technical design owns slice-local interfaces, technical decisions, and their rationale.
-- The technical design's [behavioral acceptance](#behavioral-acceptance) owns observable scenarios, whether expressed in Gherkin or a justified alternative.
+- The technical design's [behavioral acceptance](#behavioral-acceptance) holds agent-owned observable scenarios, whether expressed in Gherkin or a justified alternative; they refine and must trace to the PRD's acceptance intent.
 - Technical contracts own internal preconditions, postconditions, and invariants.
 - An implementation plan owns task dependencies and work order.
 - Code tests own executable proof.
@@ -510,7 +510,7 @@ Rules:
 
 ## Behavioral acceptance
 
-For the full-feature workflow, Gherkin is the conscious default and normative home for behavior observable through a technical design's boundary. Choose an alternate notation only when it communicates that behavior more precisely, such as a state-transition table for a stateful protocol. Record why the alternate is clearer and keep all normative observable acceptance for that behavior in that single authoritative home; do not maintain an equivalent acceptance list beside it.
+For the full-feature workflow, Gherkin is the conscious default and normative home for agent-owned refinements of PRD acceptance intent observable through a technical design's boundary. Trace each scenario to its PRD requirement; scenarios cannot replace or weaken the developer-owned acceptance standard. Choose an alternate notation only when it communicates that behavior more precisely, such as a state-transition table for a stateful protocol. Record why the alternate is clearer and keep all normative observable acceptance for that behavior in that single authoritative home; do not maintain an equivalent acceptance list beside it.
 
 ```gherkin
 @EXPORT-001
@@ -629,9 +629,19 @@ When implementation stops for a large issue or repeated failure, the main sessio
 
 After code review, the main session gives the developer the delivery summary, corrections, remaining risks, and exact validation steps under [Gate requests](communication-policy.md#gate-requests). A slice is not done until the developer confirms it works.
 
+Present validation in product terms: PRD requirement IDs and their acceptance intent, not TDD scenario names or code. The developer must be able to validate without reading the TDD. Both the implementation delivery report and the developer validation request carry this per-requirement evidence table for the delivered scope:
+
+| PRD requirement ID | Acceptance intent | Exercised check or observation | Status |
+| --- | --- | --- | --- |
+| Requirement ID linked to its PRD | Product outcome being validated | Exact check/observation and result, or `None` | `supported`, `unknown`, or `contradicted` |
+
+Use `supported` only for intent backed by exercised evidence, `unknown` for unchecked or insufficiently checked intent, and `contradicted` for evidence against it. Keep unknowns visible; planned developer observations are not exercised evidence. Each developer-only validation step names the PRD requirements it covers and its expected product observation.
+
+Report three result lines separately: **Protected acceptance tests**, **Integrated feature acceptance**, and **Developer observations requested**. For each test/acceptance line, state whether it passed and cite exercised evidence, or state failure or unknown; passing protected tests does not imply integrated acceptance or fulfillment of every requirement. The developer-observation line states what remains for the developer to observe, not a claimed pass.
+
 If validation fails, the developer chooses an in-slice correction, a document correction with replanning of unfinished work, or a new slice. Small corrections go through workers without changing documented behavior; larger corrections use the stop-and-replan path above. Repeat code review and developer validation after the correction.
 
-After successful validation, return all TDD deviations to the main session. Revise the still-active TDD to match the delivered result, repeat its document review loop and coherence review as applicable, and record agent acceptance again. Only then mark the plan and TDD `done` with metadata-only transitions. Mark the PRD `done` after the last slice and the system design `done` when all its slices finish. Preserve frozen documents; move the finished feature from Now to Done with its finish date. Start the next slice's TDD after the preceding slice is validated; after the final slice, return to choosing the next feature with the developer.
+After successful validation, return all TDD deviations to the main session. Before revising the still-active TDD to match delivery, confirm each deviation leaves PRD acceptance intent unchanged. A deviation changing user-experienced behavior is a PRD change through its review loop and developer approval gate, never TDD-only reconciliation; cascade the change and repeat affected verification and developer validation before closing. Otherwise revise the TDD, repeat its document review loop and coherence review as applicable, and record agent acceptance again; TDD scenario refinements need no developer gate. Only then mark the plan and TDD `done` with metadata-only transitions. Mark the PRD `done` after the last slice and the system design `done` when all its slices finish. Preserve frozen documents; move the finished feature from Now to Done with its finish date. Start the next slice's TDD after the preceding slice is validated; after the final slice, return to choosing the next feature with the developer.
 
 ## Git workflow
 

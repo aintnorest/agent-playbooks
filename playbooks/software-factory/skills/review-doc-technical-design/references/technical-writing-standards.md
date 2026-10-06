@@ -71,3 +71,5 @@ Use this form for a meaningful design choice:
 > We choose Option A over Option B because we prioritize Advantage X at the accepted cost of Disadvantage Y.
 
 Use `[NEEDS YOUR CALL]` for consequential choices still awaiting the developer's input or unfinished research. Identify recommendations as proposals, not settled facts; the tag does not approve the whole document. Do not hide a cost because one option is common or modern, and do not invent competing options for choices without a meaningful tradeoff.
+
+For an open decision about observable behavior, give one concrete situation with alternative outcomes: “Given X, when Y: outcome A or outcome B?” Name the assumption behind each outcome so the developer can distinguish the choices.

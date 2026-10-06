@@ -90,7 +90,7 @@ Make the entry point, coordinating owner or ownership rule, major steps, branch 
 Keep traces at component, interface, and state-boundary level, not every function call. A short sequence is sufficient for straightforward work; use a diagram or state-transition table when it makes branching or asynchronous interaction clearer. No particular heading or diagram is required. Reference existing contracts and acceptance rather than duplicating their normative definitions.
 ## Behavioral acceptance
 
-For the full-feature workflow, Gherkin is the conscious default and normative home for behavior observable through a technical design's boundary. Choose an alternate notation only when it communicates that behavior more precisely, such as a state-transition table for a stateful protocol. Record why the alternate is clearer and keep all normative observable acceptance for that behavior in that single authoritative home; do not maintain an equivalent acceptance list beside it.
+For the full-feature workflow, Gherkin is the conscious default and normative home for agent-owned refinements of PRD acceptance intent observable through a technical design's boundary. Trace each scenario to its PRD requirement; scenarios cannot replace or weaken the developer-owned acceptance standard. Choose an alternate notation only when it communicates that behavior more precisely, such as a state-transition table for a stateful protocol. Record why the alternate is clearer and keep all normative observable acceptance for that behavior in that single authoritative home; do not maintain an equivalent acceptance list beside it.
 
 ```gherkin
 @EXPORT-001

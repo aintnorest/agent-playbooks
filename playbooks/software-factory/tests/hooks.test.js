@@ -255,10 +255,12 @@ test("status line preserves string/array base prompts, includes documents and sk
   const result = await runtime.hooks.before_agent_start({ systemPrompt: "BASE POLICY" }, ctx);
   expect(result.systemPrompt.startsWith("BASE POLICY\n")).toBe(true);
   expect(result.systemPrompt).toContain(`${vision}: draft, not approved`);
-  expect(result.systemPrompt).toContain("skill://orchestrate-factory");
+  const pointer = "Re-read skill://orchestrate-factory after compaction or when its rules are not in context";
+  expect(result.systemPrompt).toContain(pointer);
   expect(result.systemPrompt).not.toContain("..");
   const array = await runtime.hooks.before_agent_start({ systemPrompt: ["BASE POLICY"] }, ctx);
   expect(array.systemPrompt[0]).toBe("BASE POLICY");
+  expect(array.systemPrompt[1]).toContain(pointer);
   expect(await runtime.hooks.before_agent_start({ systemPrompt: "CHILD" }, { ...ctx, agent: { ...ctx.agent, kind: "sub", id: "Sub", parentId: "Main" } })).toBeUndefined();
 });
 

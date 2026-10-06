@@ -534,7 +534,7 @@ export default function softwareFactory(pi: ExtensionAPI) {
     if (ctx.agent.kind !== "main") return;
     invalidateStatus();
     const status = await statusFor(repo);
-    const line = `Software factory: feature=${status.feature ?? "none"}; slice=${status.currentSlice ?? "none"}; documents=${status.documents?.map(row => `${row.path}: ${row.state}, ${row.approved ? "approved" : row.gate === "none" ? "ungated" : "not approved"}`).join("; ") || "none"}; next=${status.nextStep?.replace(/\.$/, "")}${status.ambiguity ? `; ambiguity=${status.ambiguity.replace(/\.$/, "")}` : ""}. Use review_ledger status for review rounds and findings, and skill://orchestrate-factory for full status and execution phase.`;
+    const line = `Software factory: feature=${status.feature ?? "none"}; slice=${status.currentSlice ?? "none"}; documents=${status.documents?.map(row => `${row.path}: ${row.state}, ${row.approved ? "approved" : row.gate === "none" ? "ungated" : "not approved"}`).join("; ") || "none"}; next=${status.nextStep?.replace(/\.$/, "")}${status.ambiguity ? `; ambiguity=${status.ambiguity.replace(/\.$/, "")}` : ""}. Use review_ledger status for review rounds and findings. Re-read skill://orchestrate-factory after compaction or when its rules are not in context; it owns full status and execution phase.`;
     return { systemPrompt: typeof event.systemPrompt === "string" ? `${event.systemPrompt}\n${line}` : [...event.systemPrompt, line] };
   });
   pi.registerCommand("playbook-hash", {

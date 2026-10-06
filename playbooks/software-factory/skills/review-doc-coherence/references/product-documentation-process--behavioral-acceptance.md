@@ -3,7 +3,7 @@ Source: guides/product-documentation-process.md#behavioral-acceptance
 
 ## Behavioral acceptance
 
-For the full-feature workflow, Gherkin is the conscious default and normative home for behavior observable through a technical design's boundary. Choose an alternate notation only when it communicates that behavior more precisely, such as a state-transition table for a stateful protocol. Record why the alternate is clearer and keep all normative observable acceptance for that behavior in that single authoritative home; do not maintain an equivalent acceptance list beside it.
+For the full-feature workflow, Gherkin is the conscious default and normative home for agent-owned refinements of PRD acceptance intent observable through a technical design's boundary. Trace each scenario to its PRD requirement; scenarios cannot replace or weaken the developer-owned acceptance standard. Choose an alternate notation only when it communicates that behavior more precisely, such as a state-transition table for a stateful protocol. Record why the alternate is clearer and keep all normative observable acceptance for that behavior in that single authoritative home; do not maintain an equivalent acceptance list beside it.
 
 ```gherkin
 @EXPORT-001

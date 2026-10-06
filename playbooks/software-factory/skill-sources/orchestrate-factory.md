@@ -49,6 +49,8 @@ Drive a consuming project's software factory from developer-selected scope throu
 
 ## Instructions
 
+Re-read this skill after any compaction and whenever its rules are not in your context.
+
 Before any developer-facing message, read and apply [communication rules](../guides/communication-policy.md#rules), including Gate requests. Before collecting an interactive decision, read [OMP developer requests and ask](../integrations/omp.md#developer-requests-and-omps-built-in-ask). Validate and render consequential requests through `request_developer`; this session owns the subsequent `ask` or explicit-reply wait. Supply subagents self-contained targets, authority, constraints, and return requirements; require decisions to return here rather than asking the developer.
 
 ### 1. Establish or resume the consuming project
@@ -157,7 +159,7 @@ Replan only unfinished work with `draft-implementation-plan-agent`, preserving c
 
 ### 15. Obtain developer validation
 
-Read [validate and close](../guides/product-documentation-process.md#11-validate-and-close-the-milestone) and Gate requests in [communication rules](../guides/communication-policy.md#rules). Present what was delivered, how it went, corrections, remaining risks, exact branch/location and validation actions with expected observations; distinguish exercised evidence from developer-only steps. Render the validation request and wait for explicit confirmation that it works. This is validation, not an invented product-document approval gate.
+Read [validate and close](../guides/product-documentation-process.md#11-validate-and-close-the-milestone) and Gate requests in [communication rules](../guides/communication-policy.md#rules). Present what was delivered, how it went, corrections, remaining risks, exact branch/location and validation actions with expected observations in PRD requirement/acceptance-intent terms, not TDD scenario names or code. Include the guide's per-requirement evidence table and three separate result lines; name requirements covered by each developer-only step and distinguish them from exercised evidence. Render the validation request and wait for explicit confirmation that it works. This is validation, not an invented product-document approval gate.
 
 **Complete when:** the developer explicitly confirms success and step 17 can run, or failure routes to step 16. Without a response, end this turn awaiting validation; keep documents active.
 
@@ -171,7 +173,7 @@ After any correction require the review cycle and fresh developer validation; pr
 
 ### 17. Reconcile deviations and close validated work
 
-After explicit successful validation, read [validate and close](../guides/product-documentation-process.md#11-validate-and-close-the-milestone) and [document state and revision](../guides/product-documentation-process.md#document-state-and-revision). Collect all implementation and review-repair TDD departures. Have `draft-technical-design-agent` revise the still-active TDD to match delivery; repeat steps 10–12, including applicable coherence and agent re-acceptance. If no content correction is needed, retain valid acceptance with the evidenced reconciliation.
+After explicit successful validation, read [validate and close](../guides/product-documentation-process.md#11-validate-and-close-the-milestone) and [document state and revision](../guides/product-documentation-process.md#document-state-and-revision). Collect all implementation and review-repair TDD departures. Confirm each leaves PRD acceptance intent unchanged before having `draft-technical-design-agent` revise the still-active TDD to match delivery. If a departure changes user-experienced behavior, route it through step 14 to the PRD's review loop and developer gate, cascade changes, and repeat affected verification and step 15; never reconcile it only in the TDD. For TDD-only corrections repeat steps 10–12, including applicable coherence and agent re-acceptance; no new developer gate applies to TDD scenarios. If no content correction is needed, retain valid acceptance with the evidenced reconciliation.
 
 Only then arrange metadata-only `done` transitions for plan and TDD. Start the next slice's TDD at step 8; after the final slice close the PRD and applicable system design, preserve frozen documents, and arrange the roadmap move to Done with finish date. Return to step 3.
 
