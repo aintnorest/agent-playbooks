@@ -12,6 +12,7 @@ Use this rule whenever information could appear in more than one document:
 - A product vision owns durable product-wide users, problems, principles, boundaries, success signals, and constraints.
 - A roadmap holds product ideas until they are ready for a document, the features in progress, and the log of finished features.
 - Feature notes hold material for a feature's documents that are not drafted yet, until those documents exist.
+- The optional [glossary](skill://draft-system-architecture/references/product-documentation-process--glossary.md) indexes ambiguous terms and their owning sources; it owns no product or technical rule.
 - A system architecture document owns system-wide technical foundations — implementation language, frameworks, repository structure, tooling, and cross-cutting technical conventions — and the system-wide technical decisions that produced them.
 - A Product Requirements Document owns requirement wording and product-level acceptance intent: the developer-owned acceptance standard.
 - A system design owns feature-wide architecture, shared invariants, and decisions that span more than one slice of its feature.

@@ -28,6 +28,7 @@ SPECIALIST_TYPES = {
     "review-doc-implementation-plan-agent": "implementation-plan",
 }
 COHERENCE = "review-doc-coherence-agent"
+GLOSSARY = "docs/glossary.md"
 DOCUMENT_PATH = re.compile(r"(?<![\w./-])((?:[\w.-]+/)*docs/[\w./-]+?\.md)\b")
 FINDING_HEADING = re.compile(r"^###\s+(\S+)\s+[\u2014\u2013-]\s+(.+?)\s*$")
 SEVERITY = re.compile(r"Severity\W{0,6}(Blocker|Major|Minor)\b")
@@ -49,7 +50,7 @@ def ledger_path(repo: Path, subject: str) -> Path:
 
 def coherence_documents(repo: Path, feature: str) -> list:
     root = Path(repo)
-    names = [name for name in ("docs/product-vision.md", "docs/architecture.md") if (root / name).is_file()]
+    names = [name for name in ("docs/product-vision.md", "docs/architecture.md", GLOSSARY) if (root / name).is_file()]
     names += sorted(path.relative_to(root).as_posix() for path in (root / feature).rglob("*.md")
                     if document_type(path.relative_to(root)) is not None)
     return names
@@ -267,7 +268,8 @@ def next_mode(repo: Path, data: dict) -> str:
             or not data.get("baseline"):
         return "full"
     if data["kind"] == "coherence":
-        added = set(coherence_documents(repo, data["subject"])) - set(data["baseline"])
+        # The optional glossary is reviewed content, not a product document, so creating it is checked, not a new set.
+        added = set(coherence_documents(repo, data["subject"])) - set(data["baseline"]) - {GLOSSARY}
         return "full" if added else "check"
     return "check" if settled(data) else "full"
 

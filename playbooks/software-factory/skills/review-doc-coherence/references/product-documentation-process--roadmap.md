@@ -22,6 +22,7 @@ Source: guides/product-documentation-process.md#roadmap
 - When a feature's documents are created, the ideas that belong in them move out of the roadmap and into those documents. Drafting agents read the matching Now item as source material but do not edit the roadmap; the developer or the orchestrator trims it. Once the feature's documents exist, its Now entry keeps only a short summary, its start date, and the link to its feature directory.
 - A dropped idea is deleted. A deferred one moves back to Later.
 - The roadmap is ungated. Recording known issues, trimming ideas, and moving entries do not require approval or reopen a gate.
+- The developer or the main-session orchestrator may keep candidates from a [bounded deepening survey (source: guides/design-quality.md#bounded-deepening-surveys)] in Later; the read-only reviewer never edits the roadmap. Keep each entry to a line with its evidence location or the missing evidence, and label an idea without a supported design finding `Unvalidated hypothesis`. Recording it does not establish a defect, select work, or authorize implementation.
 
 **Excludes:**
 

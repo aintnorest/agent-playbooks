@@ -5,4 +5,4 @@ Source: guides/product-documentation-process.md#9-create-the-implementation-plan
 
 Create `implementation-plan.md` from the active TDD using the [implementation plan contract (source: guides/product-documentation-process.md#implementation-plan)]. Each task identifies its direct prerequisites and the criterion it implements. Agents accept the plan after its review loop and checks; implementation starts only with valid TDD and plan acceptance and approval of every developer-gated parent.
 
-Once the feature's documents exist, trim its roadmap Now entry under the [roadmap contract (source: guides/product-documentation-process.md#roadmap)].
+Once the feature's documents exist, trim its roadmap Now entry under the [roadmap contract](skill://orchestrate-factory/references/product-documentation-process--roadmap.md).

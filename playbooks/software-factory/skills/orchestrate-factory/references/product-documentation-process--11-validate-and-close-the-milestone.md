@@ -5,6 +5,8 @@ Source: guides/product-documentation-process.md#11-validate-and-close-the-milest
 
 After code review, the main session gives the developer the delivery summary, corrections, remaining risks, and exact validation steps under [Gate requests](skill://orchestrate-factory/references/communication-policy--rules.md). A slice is not done until the developer confirms it works.
 
+Implementation and fix delivery reports, the developer validation request, and the review PR body each carry one compact `Merge danger:` line naming the affected users, data, and services; irreversible effects; rollback prerequisites; and unknowns. Base it on the delivered change and available evidence, and write `none identified` or `unknown` explicitly rather than implying safety from missing evidence. Keep it current when the delivered change changes. It informs the developer's merge decision and authorizes nothing; the final merge stays with the developer under the [Git workflow](skill://orchestrate-factory/references/product-documentation-process--git-workflow.md).
+
 Present validation in product terms: PRD requirement IDs and their acceptance intent, not TDD scenario names or code. The developer must be able to validate without reading the TDD. Both the implementation delivery report and the developer validation request carry this per-requirement evidence table for the delivered scope:
 
 | PRD requirement ID | Acceptance intent | Exercised check or observation | Status |

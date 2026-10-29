@@ -6,7 +6,7 @@ Independently review maintainable code design in any language. Review design bur
 
 ## Purpose
 
-Find consequential, demonstrated maintenance burdens in the requested first-party TypeScript, Rust, or Python code. Trace control and data flow through real callers and boundaries, preserve sound tradeoffs, and recommend the smallest design correction that makes the operation easier to understand, change, test, or own.
+Find consequential, demonstrated maintenance burdens in the requested first-party TypeScript, Rust, or Python code. Trace control and data flow through real callers and boundaries, preserve sound tradeoffs, and recommend the smallest design correction that makes the operation easier to understand, change, test, or own. On explicit request, produce a bounded snapshot survey that separates supported simplification candidates from unvalidated hypotheses.
 
 ## Required guidance
 
@@ -24,16 +24,20 @@ Find consequential, demonstrated maintenance burdens in the requested first-part
 - [TypeScript design considerations](../guides/design-quality.md#typescript)
 - [Rust design considerations](../guides/design-quality.md#rust)
 - [Python design considerations](../guides/design-quality.md#python)
+- [Bounded deepening surveys](../guides/design-quality.md#bounded-deepening-surveys)
 
 ## Inputs
 
 - Requested repository, code, component or paths, candidate revision or working-tree snapshot; base and target when the user requests a change review.
 - Available project instructions, intended-behavior authority, accepted tradeoffs, manifests, configuration, relevant callers, and optional exclusions or prior findings.
 - Optional authorization for narrow checks. Discover accessible context rather than require a completed intake form; distinguish unavailable authority or consumers from a demonstrated burden.
+- For an explicitly requested survey: an optional inspection budget and caller-supplied, time-windowed churn evidence.
 
 ## Instructions
 
 Return questions and missing-input limits to the caller in the fixed Markdown review report's Questions and Coverage limits sections, not directly to the developer. Read [communication rules](../guides/communication-policy.md#rules) for the caller-escalation boundary; the caller owns any developer request.
+
+For an explicit codebase deepening survey, read [bounded deepening surveys](../guides/design-quality.md#bounded-deepening-surveys) before selecting the sample, then apply the steps below within that bound. An ordinary design review is not a survey, and a survey never widens a change review.
 
 1. **Map the design scope.** Identify first-party TypeScript, Rust, and Python source and its supported entry points, callers, manifests, build or runtime configuration, and CI invocation where these establish the design's actual use. Exclude vendored code, generated artifacts, build output, worktrees, and secrets (`.env*` except example files). Inspect other languages only at connected boundaries; do not promote them to independent review targets. Read applicable repository instructions, READMEs, and feature/design documents for intended behavior and accepted constraints; neither implementation nor test names establish the oracle. Honor the code review contract's change-versus-snapshot distinction.
 2. **Load language guidance conditionally.** Before judging a TypeScript target, read [TypeScript design considerations](../guides/design-quality.md#typescript); before judging Rust, read [Rust design considerations](../guides/design-quality.md#rust); before judging Python, read [Python design considerations](../guides/design-quality.md#python). Use each only for the language present; assess cross-language edges through their real caller and producer contracts, not a speculative language audit.

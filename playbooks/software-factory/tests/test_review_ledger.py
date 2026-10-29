@@ -171,6 +171,24 @@ class ReviewLedgerTests(unittest.TestCase):
         self.write("docs/features/example/slices/02-second/tdd.md", "# Second\n")
         self.assertEqual(json.loads(coherence("C3").stdout)["rounds"][0]["mode"], "full")
 
+    def test_coherence_checks_glossary_edits_without_treating_it_as_a_new_document(self):
+        self.review("R1")
+        self.assertEqual(self.status()["undecided"], [])
+        coherence = dict(reviewer="review-doc-coherence-agent", text="Whole-set coherence.",
+                         context="Documents: docs/features/example/prd.md, " + TDD)
+        self.assertEqual(self.review("C1", **coherence), 1)
+        glossary = self.root / "docs/glossary.md"
+        glossary.write_text("# Glossary\n\n| Term | Bounded context | Brief meaning | Authoritative source |\n")
+        result = json.loads(self.dispatch("C2", **coherence).stdout)["rounds"][0]
+        self.assertEqual(result["mode"], "check")
+        self.assertIn("docs/glossary.md (current)", result["packet"])
+        (self.reports / "C2.md").write_text(report())
+        glossary.write_text("# Glossary\n\n| Term | Bounded context | Brief meaning | Authoritative source |\n"
+                            "| --- | --- | --- | --- |\n| Account | Billing | Billing identity. | [Owner](prd.md) |\n")
+        result = json.loads(self.dispatch("C3", **coherence).stdout)["rounds"][0]
+        self.assertEqual(result["mode"], "check")
+        self.assertIn("+| Account | Billing |", result["packet"])
+
     def test_decision_rules(self):
         self.review("R1", ("R1-F1", "Major", "Gap"), ("R1-F2", "Minor", "Wording"))
         for decision in ({"finding": "1:R1-F1", "decision": "accepted", "reason": " "},

@@ -26,4 +26,6 @@ Require the worker to inspect its targets, implement the complete bounded outcom
 
 When a task adds or changes tests, the packet requires the worker to read the [test quality core standard](skill://orchestrate-fix/references/test-quality--core-standard.md) before writing them and gives that standard's location; the worker does not otherwise load it.
 
+When a worker is assigned to diagnose or fix a failure, the packet requires it to read [repair diagnosis](skill://orchestrate-fix/references/product-documentation-process--repair-diagnosis.md) before acting, gives that guidance's location, and supplies the available failure evidence and the repair attempts already recorded for the affected task.
+
 Workers must not modify the integration checkout, merge their work into it, push, delete worktrees, expand their assignment, or dispatch untracked workers. Permit a worker to merge a pinned integration commit into its own task branch only when you explicitly assign synchronization; have it stop task processes and relinquish writes when returning, including on failure, with uncommitted or incomplete work explicitly reported rather than labeled done.

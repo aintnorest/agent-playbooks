@@ -151,7 +151,7 @@ test("creation order blocks only new downstream product documents and preserves 
   }
   document(`${feature}/implementation-plan.md`);
   for (const tool of ["write", "edit"]) expect(await call(tool, { path: `${feature}/implementation-plan.md` })).toBeUndefined();
-  for (const path of ["docs/roadmap.md", "guides/tdd.md", "notes/prd.md", "docs/features/example/readme.md", "../outside/docs/architecture.md"])
+  for (const path of ["docs/roadmap.md", "docs/glossary.md", "guides/tdd.md", "notes/prd.md", "docs/features/example/readme.md", "../outside/docs/architecture.md"])
     expect(await call("write", { path })).toBeUndefined();
   expect(await call("write", { path: vision })).toBeUndefined();
 });

@@ -19,6 +19,7 @@ Source: guides/product-documentation-process.md#technical-design-document
 - security and operational assumptions;
 - explicit tradeoff decisions;
 - observable acceptance in the notation selected under [behavioral acceptance](skill://review-doc-coherence/references/product-documentation-process--behavioral-acceptance.md);
+- named [acceptance-test boundaries (source: guides/product-documentation-process.md#acceptance-test-boundaries)] referencing the applicable scenarios;
 - technical contracts and verification criteria;
 - handoff state for the next slice.
 

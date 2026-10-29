@@ -25,6 +25,8 @@ Execute an existing active `implementation-plan.md` against its active design, p
 - [Worktree creation and worker handoff](../guides/product-documentation-process.md#4-create-each-worktree-and-hand-off-bounded-work)
 - [Candidate acceptance and cleanup](../guides/product-documentation-process.md#5-validate-integrate-then-remove-the-worktree)
 - [Bounded repairs and design halts](../guides/product-documentation-process.md#6-handle-bounded-issues-halt-for-significant-design-changes)
+- [Repair diagnosis](../guides/product-documentation-process.md#repair-diagnosis)
+- [Migration planning](../guides/product-documentation-process.md#migration-planning)
 - [Complete-branch verification and delivery](../guides/product-documentation-process.md#7-verify-the-complete-branch-and-deliver-it)
 - [Product validation and completion](../guides/product-documentation-process.md#11-validate-and-close-the-milestone)
 - [Post-integration review cycle](../guides/code-review.md#review-cycle)
@@ -46,6 +48,7 @@ Revoke only agent acceptances through `doc_approval`; developer approvals lapse 
 ### 1. Establish context before dispatch
 
 Read root and nested instructions, README, the plan, active TDD, applicable system design, and governing requirements and decisions. Inspect repository structure, tooling, CI, tests, setup, affected code and callers across the plan before dispatch.
+For a plan containing a migration of existing code or prefactoring, read [migration planning](../guides/product-documentation-process.md#migration-planning) before dispatch and keep its gates in the run's verification evidence.
 
 Build a compact context map with authoritative paths/revisions, contracts, ownership, commands, and unresolved evidence. Cover the whole plan rather than only the first task; retrieve deeper implementation details as needed, without bulk-reading dependencies, generated output, binaries, unrelated history, or secret values.
 
@@ -83,6 +86,8 @@ When a worker returns any candidate, read [candidate acceptance and cleanup](../
 
 ### 6. Handle bounded issues; halt for significant design changes
 
+Before dispatching a worker to diagnose or fix a failure, read [repair diagnosis](../guides/product-documentation-process.md#repair-diagnosis) and supply it through the bounded worker packet.
+
 If an issue, rejected candidate, failed check, or possible design conflict arises, read [bounded repairs and design halts](../guides/product-documentation-process.md#6-handle-bounded-issues-halt-for-significant-design-changes) before attempting repair or continuing dispatch or integration. Fix small issues in-run through workers; record TDD deviations and repair evidence in the ledger. When its resolution updates governing documents, also read [reference rules](../guides/product-documentation-process.md#reference-rules). For a significant issue or repeated repair failure, stop and preserve all work, report to the caller, and end the run under that procedure.
 
 ### 7. Verify the complete branch and deliver it
@@ -98,6 +103,7 @@ At completion, return one work-up:
 
 - **Delivered:** integration branch, checkout path, final commit, source plan/design revisions, and completed or blocked task IDs with their outcomes.
 - **How it went:** meaningful corrections, rejected/reworked candidates, all TDD deviations, review-cycle outcomes and next-round rationale, and any remaining risks; omit routine dispatch history.
+- **Merge danger:** the line specified by [product validation and completion](../guides/product-documentation-process.md#11-validate-and-close-the-milestone).
 - **Validation evidence:** checks and surface exercises you actually ran, their results and tested commit, with failures or skips distinguished from passes. Read [product validation and completion](../guides/product-documentation-process.md#11-validate-and-close-the-milestone); include its per-requirement evidence table and three separate result lines.
 - **Your validation steps:** PRD requirement IDs and acceptance intent in product terms, not TDD scenario names or code; exact checkout/location, setup, prerequisites/configuration names without secrets, commands/UI actions, and expected observations. Name the requirements each developer-only step covers. Distinguish exercised steps from developer-environment steps; retain your own acceptance obligations.
 - **Handoff state:** worktree/branch cleanup, retained paths and reasons, and pushes or merges outside integration (neither by default).

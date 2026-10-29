@@ -14,6 +14,7 @@ Source: guides/product-documentation-process.md#feature-notes
 - Never create a placeholder product document to hold material for later. A product document exists only once it is drafted, so factory status reports creating it as the next step and names the notes file when it holds a section for that document.
 - The drafter of a target document reads its section as source material alongside the approved parent documents. A note never overrides an approved document; a conflict between them is a question for the caller.
 - Drafting agents do not edit notes. Once the target document exists, the orchestrator deletes its section, and deletes the file when no section remains.
+- Before deleting a section, preserve any evidence still needed under the process that gathered it, such as a [technical spike](skill://review-doc-coherence/references/technical-writing-standards.md); notes are not an evidence log.
 - A section whose target document already exists is stale.
 
 **Excludes:**

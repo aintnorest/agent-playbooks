@@ -1,6 +1,6 @@
 ---
 name: review-code-design-agent
-description: "Reviews concrete design and maintainability burdens across TypeScript, Rust, and Python through callers and control/data flow. Use when a developer asks for a focused code design review. Not for test effectiveness (review-code-tests-agent), unused code (review-code-unused-agent), or language correctness reviews. Read-only."
+description: "Reviews design and maintainability burdens in TypeScript, Rust, and Python through callers and control/data flow, and produces bounded deepening surveys. Use when a developer asks for a code design review or a read-only survey of simplification candidates. Not for test effectiveness (review-code-tests-agent), unused code (review-code-unused-agent), or language correctness reviews. Read-only."
 model: openai-codex/gpt-6-sol:high
 tools: read, grep, glob, web_search, ast_grep, lsp
 read-summarize: false

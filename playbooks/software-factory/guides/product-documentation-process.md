@@ -75,6 +75,8 @@ Slice `02-<slice-name>` has no implementation plan yet because its technical des
 
 `docs/roadmap.md` holds product ideas until they are ready for a document, the features in progress, and a log of finished features. See the [roadmap](#roadmap) contract.
 
+`docs/glossary.md` is an optional terminology index; see the [glossary](#glossary) contract for when to create and read it.
+
 ### Feature level
 
 Every full feature lives under `docs/features/<feature-name>/` and starts with `prd.md`, the Product Requirements Document. Use the small-feature shape unless the feature meets the [slice criteria](#when-a-feature-needs-slices); then use the large-feature shape. Create an implementation plan only when its technical design is `active` and ready to build. Material for a feature document that does not exist yet goes in the feature's [notes](#feature-notes), never in a placeholder document.
@@ -256,6 +258,7 @@ This document states each current system-wide rule without a separate decision r
 - When a feature's documents are created, the ideas that belong in them move out of the roadmap and into those documents. Drafting agents read the matching Now item as source material but do not edit the roadmap; the developer or the orchestrator trims it. Once the feature's documents exist, its Now entry keeps only a short summary, its start date, and the link to its feature directory.
 - A dropped idea is deleted. A deferred one moves back to Later.
 - The roadmap is ungated. Recording known issues, trimming ideas, and moving entries do not require approval or reopen a gate.
+- The developer or the main-session orchestrator may keep candidates from a [bounded deepening survey](design-quality.md#bounded-deepening-surveys) in Later; the read-only reviewer never edits the roadmap. Keep each entry to a line with its evidence location or the missing evidence, and label an idea without a supported design finding `Unvalidated hypothesis`. Recording it does not establish a defect, select work, or authorize implementation.
 
 **Excludes:**
 
@@ -263,6 +266,22 @@ This document states each current system-wide rule without a separate decision r
 - implementation order and how a feature is split into slices;
 - planned delivery dates; a real external deadline may be noted on the item it affects;
 - content that already lives in a created document.
+
+### Glossary
+
+**File:** `docs/glossary.md`, only when an ambiguity recurs across features.
+
+**Purpose:** Help readers find the meaning and owner of an ambiguous term without creating another source of product or technical authority. Short definitions stay in their owning documents; the glossary does not collect every local term.
+
+**Format:** `# Glossary` and one table with columns `Term`, `Bounded context`, `Brief meaning`, and `Authoritative source`. The bounded context names where that meaning applies; the source links to the owning heading, requirement, or contract. The brief meaning is a navigation summary, not a copied rule. Like feature notes, the glossary is not a product document: it has no frontmatter, state, revision, or approval, and status checks do not read it.
+
+**Rules:**
+
+- Create or extend it only for a demonstrated ambiguity that recurs across features, after identifying the affected uses. Different bounded contexts may give the same term different meanings.
+- Read only the applicable entries and their sources, when a source points to an entry or a concrete ambiguity affects the current work. Keep its contents out of always-loaded instructions. An absent glossary is not a missing input; use the owning sources.
+- Drafters propose a term and its short definition in the document they are authorized to write. The developer or the orchestrator indexes it after that owning document passes its review and gate.
+- An entry never settles an open decision, redefines approved intent, or overrides its source. Change meaning in the owning document through its lifecycle, review, and gate; correct or remove a stale entry rather than changing an owner to match it.
+- Existing document and coherence reviews check applicable entries against their sources when terminology affects the reviewed contract; there is no separate glossary review or gate. Coherence ledgers include the glossary's content, so glossary edits receive coherence change checks, but creating it does not force a full coherence review.
 
 ### Feature notes
 
@@ -277,6 +296,7 @@ This document states each current system-wide rule without a separate decision r
 - Never create a placeholder product document to hold material for later. A product document exists only once it is drafted, so factory status reports creating it as the next step and names the notes file when it holds a section for that document.
 - The drafter of a target document reads its section as source material alongside the approved parent documents. A note never overrides an approved document; a conflict between them is a question for the caller.
 - Drafting agents do not edit notes. Once the target document exists, the orchestrator deletes its section, and deletes the file when no section remains.
+- Before deleting a section, preserve any evidence still needed under the process that gathered it, such as a [technical spike](technical-writing-standards.md#technical-spikes); notes are not an evidence log.
 - A section whose target document already exists is stale.
 
 **Excludes:**
@@ -307,6 +327,8 @@ Keep the problem separate from the requirements: state what goes wrong and why i
 **Altitude.** A requirement states what the user gets and what is guaranteed, not how the product delivers it. Test each sentence: if the design chose a different mechanism that gave the same experience and the same guarantees, would this sentence have to change? If so, it is design detail and belongs in the architecture, system design, or technical design. Name a tool, command, file location, or screen only when it is itself the promise, such as an export format users must be able to open; otherwise give it as an example at most. Keep security, containment, reliability, and data-loss guarantees, and leave out how they are enforced. Product-level acceptance intent stays at the same altitude: a few scenarios per user-visible outcome, with step-level scenarios and edge flows left to the technical design's [behavioral acceptance](#behavioral-acceptance).
 
 **Independence from downstream documents.** A design change reaches the PRD only when it changes behavior the user experiences. A PRD therefore never cites another document's revision, links into a system design, technical design, or plan, or tracks their progress: no spikes, verification status, or notes that the design must confirm something. When a requirement depends on something the design must prove, state the product need in the requirement; the design records how it is met and verified. A PRD's `## Status` narrows the general rule in [document state and revision](#document-state-and-revision): it describes only this PRD's scope and what remains open, not parent revisions, reviews, or a revision history.
+
+Prototype artifacts are not requirements. State developer-selected behavior and acceptance intent in the PRD independently, without prototype references or instructions to match a demonstration.
 
 **Excludes:**
 
@@ -373,6 +395,7 @@ This document states each current feature-wide rule without a separate decision 
 - security and operational assumptions;
 - explicit tradeoff decisions;
 - observable acceptance in the notation selected under [behavioral acceptance](#behavioral-acceptance);
+- named [acceptance-test boundaries](#acceptance-test-boundaries) referencing the applicable scenarios;
 - technical contracts and verification criteria;
 - handoff state for the next slice.
 
@@ -421,9 +444,11 @@ Write `- Depends on: none` or a single physical line of comma-and-space-separate
 Write `Targets` as `none` when the task changes no files, for example `- Targets: none` for a no-file evidence handoff. Otherwise list one or more items separated by `; ` or continued on separate indented lines. Each item is a file path (backtick-quoted, or unquoted with no whitespace), optionally followed by `::symbol`, then a space and exactly `(edit)` or `(create)`: for example, `` `src/cache.ts`::SessionCache (edit) ``. Use `(edit)` for an existing target and `(create)` for an approved planned creation. `none` must be the entire field; do not combine it with file targets. Parentheses contain only the action keyword, never descriptive prose: put details such as “new session cache and fixture beside `Scenario`” in `Change`, not `Targets`.
 
 At pickup the execution owner adds `- Assigned worktree: <absolute path>` and `- Assigned branch: <branch name>` immediately after `Verify`, as a pair. Task worktrees use the location and ownership rules in [worktree creation and worker handoff](#4-create-each-worktree-and-hand-off-bounded-work): `OMP_WORKTREE_DIR` when set, otherwise the main repository's Git-ignored `.worktrees/`. Do not write assignment fields while drafting: an unstarted task has neither. Both remain after integration and safe cleanup as assignment history. The validator rejects a partial pair, duplicate path or branch across tasks, relative paths, and malformed branch names. Task status, attempts, verification, and cleanup stay in the separate run ledger. Static validation cannot infer whether a task is running; the execution owner reconciles the ledger and plan. Existing unassigned plans remain valid.
-Put acceptance-test tasks derived from the active TDD's acceptance scenarios before their implementation dependents in the DAG, and assign them to a different worker from the implementation tasks. Every acceptance-test task must declare `- Protects: tests/test_feature.py; tests/test_other.py` immediately after `Targets`, listing **all** test files carrying its active TDD scenarios; no other task may declare `Protects`. The label is optional in the task-block grammar because that grammar cannot identify acceptance-test tasks: review this requirement semantically. `Protects` is a semicolon-and-space-separated list of distinct, plain repository-relative test file paths. Each slash-separated segment uses only ASCII letters, digits, `.`, `_`, or `-`, and cannot be `.` or `..`; quoting and backslashes are not allowed. Name target files as `` `path` (create) `` or `` `path`::symbol (edit) `` (unquoted paths also parse). Once that task integrates, no later task may target its protected files, and candidate changes to them are rejected except when validating the task that declares them. A wrong acceptance test returns to the caller for a TDD revision through its review loop and agent gate; the implementer does not change the test to make its code pass.
+Acceptance-test tasks reference the active TDD's scenarios and named acceptance-test boundaries, precede their implementation dependents in the DAG, and use a different worker from the implementation tasks. Every acceptance-test task must declare `- Protects: tests/test_feature.py; tests/test_other.py` immediately after `Targets`, listing **all** test files carrying its active TDD scenarios; no other task may declare `Protects`. The label is optional in the task-block grammar because that grammar cannot identify acceptance-test tasks: review this requirement semantically. `Protects` is a semicolon-and-space-separated list of distinct, plain repository-relative test file paths. Each slash-separated segment uses only ASCII letters, digits, `.`, `_`, or `-`, and cannot be `.` or `..`; quoting and backslashes are not allowed. Name target files as `` `path` (create) `` or `` `path`::symbol (edit) `` (unquoted paths also parse). Once that task integrates, no later task may target its protected files, and candidate changes to them are rejected except when validating the task that declares them. A wrong acceptance test returns to the caller for a TDD revision through its review loop and agent gate; the implementer does not change the test to make its code pass.
 
 A file-changing task's `Verify` checks only its own targets: the tests and files it changes. For `Targets: none`, `Verify` checks only the task's stated non-file outcome and the evidence it is expected to produce. Never put whole-repository checks — the full test suite, whole-tree type checking, or whole-tree lint — in any task's `Verify`. Record those checks separately as execution-owner integration and final gates. The execution owner runs them personally once per integration/merge and is responsible for catching cross-task errors before merging.
+
+For a migration of existing code or prefactoring, apply [migration planning](#migration-planning); task grammar and the scoped `Verify` rule stay unchanged.
 
 For example:
 
@@ -441,6 +466,24 @@ For example:
 The validator at `scripts/check-implementation-plans.py` checks task-block grammar, direct edges, assignment pair syntax/uniqueness, and protected-file targets with `--check <plan-path...>`; `--json <plan-path...>` emits parsed tasks. For candidates, `--protected-diff <plan-path> --repo <checkout-root> --base <base-revision> --head <candidate-revision> [--task <task-id> --worktree-root <task-worktree-root>]` checks protected paths and, for assigned tasks, the registered non-nested worktree under the configured root, its recorded branch, clean candidate tip, and accepted-base ancestry. `repo` may be the main checkout or the session's linked worktree; Git's common directory resolves the main root. The worktree root is `OMP_WORKTREE_DIR` when set, otherwise `<main-root>/.worktrees`; only that in-repository location requires Git ignore. Supply both optional flags for assigned task candidates; omit them for out-of-plan candidates to enforce all `Protects` declarations. Old unassigned plans remain valid, including legacy protected-diff checks; new dispatches record assignments first. Git cannot prove where a commit was authored or prevent other writes. A Playbook checkout provides the script. It ignores fenced code and prose outside task blocks.
 
 If decomposition reveals an unresolved design choice, return the precise question to the owning document instead of hiding it inside a task. Planning does not authorize changing the design.
+
+### Migration planning
+
+Prefer an atomic cutover. Use expand–contract only when the plan states why an atomic cutover is impractical and the active TDD settles the temporary compatibility semantics: which consumers may use the old and new interfaces, what behavior stays compatible while both exist, and when compatibility ends. Reference those decisions; return unresolved choices to the owning design.
+
+Express the migration with ordinary task blocks:
+
+- **Expand:** supply the compatibility surface the named migration batches need.
+- **Migrate:** divide consumers into independent, file-disjoint batches, each with a direct `Depends on` edge to the expand task and any other real prerequisite. Give shared files or contracts one owner or an explicit ordered handoff.
+- **Contract:** depend directly on every migration batch. Its `Targets`, `Change`, and `Done when` name the obsolete interfaces, compatibility code, and references to remove, and the observable deletion acceptance.
+
+Keep every integrated intermediate state buildable with existing behavior preserved. When that requires an indivisible change, keep it atomic rather than splitting it to create parallel work. Include the contraction in the same plan: expansion alone is not delivery.
+
+Protected acceptance tests exercise durable behavioral boundaries and never import an API scheduled for deletion. The existing acceptance-test ownership and protected-file rules apply unchanged.
+
+Name two execution-owner gates outside task `Verify`: **Migration integration**, which runs affected-consumer behavioral tests before each relevant integration, and **Contract completion**, which repeats affected-consumer acceptance and searches the repository for obsolete references after contraction and at final verification. Give their commands, expected results, and any intentionally retained references with their reason. They supplement the repository's required integration and final gates.
+
+For prefactoring, state the inspected obstacle it removes for a named planned task, the bounded files or symbols it changes, and the behavior that stays unchanged, traced to the active TDD. Add a prerequisite edge only when that task needs its output; speculative interfaces and unrelated cleanup stay out.
 
 ### Code tests
 
@@ -465,6 +508,7 @@ Use this rule whenever information could appear in more than one document:
 - A product vision owns durable product-wide users, problems, principles, boundaries, success signals, and constraints.
 - A roadmap holds product ideas until they are ready for a document, the features in progress, and the log of finished features.
 - Feature notes hold material for a feature's documents that are not drafted yet, until those documents exist.
+- The optional [glossary](#glossary) indexes ambiguous terms and their owning sources; it owns no product or technical rule.
 - A system architecture document owns system-wide technical foundations — implementation language, frameworks, repository structure, tooling, and cross-cutting technical conventions — and the system-wide technical decisions that produced them.
 - A Product Requirements Document owns requirement wording and product-level acceptance intent: the developer-owned acceptance standard.
 - A system design owns feature-wide architecture, shared invariants, and decisions that span more than one slice of its feature.
@@ -529,6 +573,20 @@ Use the clauses consistently:
 
 Do not use Gherkin for private implementation details such as a module name, database index, serializer library, or helper function.
 
+## Acceptance-test boundaries
+
+The TDD names the smallest sufficient set of acceptance-test boundaries. Prefer stable existing public interfaces, and choose each boundary's level by fault visibility, controllability, diagnostic value, and cost rather than height alone. Apply [risk-based boundary selection](test-quality.md#choose-cases-and-boundaries-by-risk) and [dependency fidelity](test-quality.md#keep-dependency-behavior-faithful).
+
+For each named boundary, record:
+
+- the scenarios it exercises, by identifier or name;
+- the stimulus and observable effects exercised through it, referencing the scenarios rather than restating their expected outcomes;
+- which dependencies stay real and which are replaced;
+- the relevant faults it can catch and those it cannot;
+- the complementary lower-level or real-provider checks that cover the missed faults or replaced dependencies, referencing existing checks where sufficient and naming any remaining gap.
+
+Observable expectations stay in their authoritative scenarios; this mapping is technical design, not a second acceptance list. Give each boundary a stable label so acceptance-test tasks can reference it. The mapping guides acceptance-test tasks without forbidding justified tests elsewhere, and names no test files or work breakdown.
+
 ## Technical contracts and verification
 
 Use Design by Contract when an interface or state change has meaningful preconditions, postconditions, invariants, or partial-failure behavior. Use the obligation words defined by Request for Comments 2119 (RFC 2119) inside the contract.
@@ -574,8 +632,27 @@ Use only the sections that apply, but preserve this reasoning order. Apply [the 
 6. **Concrete interfaces and data model** — Define signatures, commands, schemas, and guarantees.
 7. **Tradeoff decisions** — Record benefits, accepted costs, and unresolved calls.
 8. **Behavioral acceptance** — Define observable behavior in Gherkin by default, or record the justified alternate notation that is its sole authoritative home.
-9. **Technical contracts and verification** — Define internal obligations with Design by Contract and RFC 2119.
-10. **Handoff** — State the exact state available to the next slice.
+9. **Acceptance-test boundaries** — Map scenarios to [acceptance-test boundaries](#acceptance-test-boundaries).
+10. **Technical contracts and verification** — Define internal obligations with Design by Contract and RFC 2119.
+11. **Handoff** — State the exact state available to the next slice.
+
+## Intent before drafting
+
+The main session applies these procedures before dispatching a product-vision, system-architecture, PRD, or system-design drafter. Neither is a document, gate, or mandatory stage.
+
+### Pre-draft intent questions
+
+Inspect the selected scope, approved upstream intent, prior developer answers, and available project evidence. Resolve factual unknowns from the repository and authoritative sources first, using bounded read-only subagent lookups when useful, and keep their evidence rather than asking the developer to repeat it. Ask only when a remaining choice belongs to the developer and materially changes product direction, observable behavior, scope, constraints, or an architectural commitment that needs their judgment; ordinary technical choices stay with the drafter. Put the most consequential unresolved choice to the developer under the [developer-request procedure](communication-policy.md#developer-requests), then decide from the answer whether another question is needed. When nothing qualifies, dispatch the drafter without asking.
+
+If the developer is unsure or needs something concrete to judge, offer an exploratory draft instead of continuing to question. The drafter's handoff names the resolved choices, the unresolved ones, and the provisional assumptions; the draft keeps consequential open decisions marked under [decisions](#decisions) rather than presenting them as approved intent. An exploratory draft authorizes no downstream document, approval, or implementation; its normal review and gate still apply.
+
+### Developer-facing prototypes
+
+Use a prototype only when a consequential decision about observable interaction stays hard to judge from concrete scenarios. First name the unresolved behavior and why the scenarios are insufficient; when they suffice, ask without a prototype.
+
+Use the least fidelity that lets the developer judge the behavior: a sketch, an example transcript, or a small interactive demonstration. Label simulated behavior and state what the demonstration does not establish. Where one presentation would anchor a consequential choice, show meaningfully different alternatives. The demonstration supplements the developer request's deciding situation, observable outcomes, and explicit answer; it does not replace them. Executable prototypes follow [disposable experiments](#disposable-experiments).
+
+Feedback is source material, not approval of the prototype or evidence that the feature works. State the selected behavior in the PRD independently of the demonstration and take it through the PRD's review, developer gate, and downstream cascade. If feedback leaves the behavior unresolved, keep the decision open.
 
 ## Full-feature workflow
 
@@ -629,6 +706,8 @@ When implementation stops for a large issue or repeated failure, the main sessio
 
 After code review, the main session gives the developer the delivery summary, corrections, remaining risks, and exact validation steps under [Gate requests](communication-policy.md#gate-requests). A slice is not done until the developer confirms it works.
 
+Implementation and fix delivery reports, the developer validation request, and the review PR body each carry one compact `Merge danger:` line naming the affected users, data, and services; irreversible effects; rollback prerequisites; and unknowns. Base it on the delivered change and available evidence, and write `none identified` or `unknown` explicitly rather than implying safety from missing evidence. Keep it current when the delivered change changes. It informs the developer's merge decision and authorizes nothing; the final merge stays with the developer under the [Git workflow](#git-workflow).
+
 Present validation in product terms: PRD requirement IDs and their acceptance intent, not TDD scenario names or code. The developer must be able to validate without reading the TDD. Both the implementation delivery report and the developer validation request carry this per-requirement evidence table for the delivered scope:
 
 | PRD requirement ID | Acceptance intent | Exercised check or observation | Status |
@@ -647,14 +726,34 @@ After successful validation, return all TDD deviations to the main session. Befo
 
 These rules apply to document work as well as implementation. Use plain `git` and `gh`; a supervising environment may relay network operations, and credentials may be unreadable in the session.
 
-1. **Work where the session started.** The developer or launcher creates the session's worktree before starting OMP. A session never creates a replacement working checkout for itself. Find the main repository as the parent of `git rev-parse --path-format=absolute --git-common-dir`; inspect registered worktrees with `git worktree list`. Never infer the main root from relative paths. Write only in the session's worktree and Git metadata, except task worktrees this run creates under the procedure below; other checkouts may be read-only.
+1. **Work where the session started.** The developer or launcher creates the session's worktree before starting OMP. A session never creates a replacement working checkout for itself. Find the main repository as the parent of `git rev-parse --path-format=absolute --git-common-dir`; inspect registered worktrees with `git worktree list`. Never infer the main root from relative paths. Write only in the session's worktree and Git metadata, except task worktrees this run creates under the procedure below and scratch under [disposable experiments](#disposable-experiments); other checkouts may be read-only.
 2. **Stay off the default branch.** Determine it offline from `refs/remotes/origin/HEAD`, falling back to existing `main`, then `master` local or origin refs. If unknown, ask the developer to establish local default-branch metadata. Before changing anything on the default branch, create a uniquely named non-default branch with `git switch -c <name>`; never commit to the default branch. The implementation orchestrator uses the session's branch and clean worktree for integration.
 3. **Preserve approvals.** A developer or a supervising environment acting on the developer's action may write `docs/user-approvals.json` from outside the session. Commit approval records exactly as supplied; never edit them directly or resolve their merge conflicts yourself. Return conflicts to the developer. Agent acceptances still go only through `doc_approval`.
 4. **Isolate task work.** Follow [worktree creation and worker handoff](#4-create-each-worktree-and-hand-off-bounded-work). Install dependencies per worktree; never reuse the main checkout's `node_modules` or copy `.env`. Secrets may be unreadable. Put scratch files in `$TMPDIR`, never the repository. Remove only worktrees and branches this run created, never the worktree the session started in.
 5. **Prepare review.** Before the first push, rename the session branch to describe the delivered work with `git branch -m <name>`. If already pushed, push the new name and delete the old remote branch only when it belongs to this run. Run the full project checks through `run_check` before pushing for review; do not rely on Git hooks, which may not run.
-6. **Push a named review branch.** Use `git push -u origin <branch>`, then `gh pr create --base <default>`. No `git pull`: fetch, then merge or rebase locally. Request access to another repository with a reason when the environment offers that facility; stop if refused. Rebase freely before the first push. Afterwards merge the default branch into the review branch with `git merge origin/<default>`; never force-push a branch already pushed for review. Other force-pushes need explicit developer authorization.
+6. **Push a named review branch.** Use `git push -u origin <branch>`, then `gh pr create --base <default>` with the [merge-danger line](#11-validate-and-close-the-milestone) in the PR body. No `git pull`: fetch, then merge or rebase locally. Request access to another repository with a reason when the environment offers that facility; stop if refused. Rebase freely before the first push. Afterwards merge the default branch into the review branch with `git merge origin/<default>`; never force-push a branch already pushed for review. Other force-pushes need explicit developer authorization.
 7. **Leave the final merge to the developer.** Agents never push to or merge into the default branch, including `git pull` that merges there, `gh pr merge`, and write requests to GitHub API merge endpoints. The marker-gated extension hook enforces this for recognizable shell/eval commands, not Git hooks. It resolves push destinations offline (including configured refspecs, mirror settings, upstreams, and the selected push remote), fails closed when the default branch or destination is unknown, and refuses every `gh pr merge` and API merge write because their bases cannot be established offline. It checks literal execution calls and Python shell escapes, follows known shell wrappers, carries branch state across sequential literal executions, and uses each call's working directory without leaking subshell directory changes. Heredoc data, ordinary eval string constants, and search/display command arguments are not commands. Unmodeled branch renames invalidate branch state; command-local repository or push-configuration overrides and unsupported execution syntax are refused when their target is uncertain. Eligible checker inputs longer than 65,536 characters or shell nesting beyond 32 inspection levels are refused before expensive tokenization or recursion. This is a forgotten-step guard, not a sandbox against computed commands or deliberate circumvention. Authorization means the developer performs the final merge in their own shell or GitHub UI outside agent tool calls, after preview QA; a chat answer does not disable the hook.
 8. **Start the next piece in the same worktree.** After the developer merges, `git fetch`, then `git switch -c <next> origin/<default>`. Never keep committing to the merged branch. Delete a merged branch only if this run created it; the initial worktree belongs to its creator.
+
+### Disposable experiments
+
+Technical spikes and executable developer-facing prototypes run in a fresh non-Git scratch directory under `$TMPDIR`, outside every repository checkout and task-worktree root. It is disposable research scratch, not a session checkout or implementation task worktree. Resolve and check its absolute location before writing; if `$TMPDIR` is unavailable or resolves inside those locations, stop and report the missing isolation.
+
+The main session assigns the absolute scratch path and confines the experiment worker's writes and working directories to it. Repositories are read-only input: when repository files are needed, export only the required tracked files from a named commit into scratch, without Git metadata, and report omitted local changes as a limit. Install experiment dependencies only in scratch. Experiments create no branch or worktree, run no Git mutation, borrow no checkout's `node_modules`, copy no `.env` or credentials, link nothing writable back to a checkout, use no production data, and mutate no external service.
+
+Spike and prototype code and generated artifacts never enter a repository branch by merge, cherry-pick, patch, or copy. Experiments return observations and limits, not implementation candidates; any resulting implementation is written afresh from the approved documents through the normal plan, test, review, and integration gates. Retain the evidence its owning process requires, confirm its processes have stopped, then remove only the scratch directory this run created.
+
+## Repair diagnosis
+
+Workers assigned to diagnose or fix a failure apply this checklist adaptively: reuse sufficient existing evidence and do only the diagnostic work needed to distinguish causes. It authorizes no new design or broader assignment.
+
+- **Anchor the symptom.** Reuse the integrated failing regression when available; otherwise establish a reproducer specific to the reported symptom. Record the tested revision, relevant environment, setup and ordering, expected versus observed result, and observed failures per trial or why a rate is unavailable. Intermittent observations are evidence; neither deterministic reproduction nor a minimum failure rate is required.
+- **Minimize without changing the cause.** Reduce inputs, setup, or execution only while the conditions that produce the symptom remain, including relevant ordering, state, concurrency, and environment. Keep the original reproducer and broader checks; their execution follows the existing [candidate and command gates](#5-validate-integrate-then-remove-the-worktree).
+- **Test explanations when the cause is uncertain.** Record concise ranked, falsifiable hypotheses, each with the observation that would support or reject it, and update or discard them against actual observations. The number of hypotheses follows the evidence; predicted output is not an observation.
+- **Probe selectively.** Use a debugger, profiler, or logging probe only when its observation can distinguish causes, changing one relevant variable at a time and recording the result. Tag temporary instrumentation, keep scratch files under the [Git workflow](#git-workflow), and remove probes and instrumentation before returning a candidate, keeping the useful observations in its evidence.
+- **Keep evidence and authority separate.** Probes explain a failure; the assigned regression, protected acceptance tests, and execution-owner validation remain the acceptance authority. When no faithful observation or test seam exists, report `no faithful seam` with the missing evidence and why it matters as a blocker or design finding. Report unavailable environments or evidence explicitly; they never waive regression coverage or count as verification.
+
+Return the useful observations and unresolved evidence limits with the task evidence so the orchestrator retains them in its ledger. Diagnosis neither resets repair attempts nor extends the [bounded-repair stop](#6-handle-bounded-issues-halt-for-significant-design-changes).
 
 ## Implementation execution
 
@@ -696,6 +795,8 @@ Return: task ID, base and final commit SHAs, changed files, acceptance evidence,
 Require the worker to inspect its targets, implement the complete bounded outcome, and keep all intended changes in commits on its task branch before returning. The worker may run assigned narrow checks when the harness permits; reserve project-wide build/lint/test suites for your integration/final gate, and obey any harness restriction on concurrent validation.
 
 When a task adds or changes tests, the packet requires the worker to read the [test quality core standard](test-quality.md#core-standard) before writing them and gives that standard's location; the worker does not otherwise load it.
+
+When a worker is assigned to diagnose or fix a failure, the packet requires it to read [repair diagnosis](#repair-diagnosis) before acting, gives that guidance's location, and supplies the available failure evidence and the repair attempts already recorded for the affected task.
 
 Workers must not modify the integration checkout, merge their work into it, push, delete worktrees, expand their assignment, or dispatch untracked workers. Permit a worker to merge a pinned integration commit into its own task branch only when you explicitly assign synchronization; have it stop task processes and relinquish writes when returning, including on failure, with uncommitted or incomplete work explicitly reported rather than labeled done.
 

@@ -16,6 +16,7 @@ Find consequential defects that would cause an implementer or downstream task pl
 - [Findings](../guides/document-review.md#findings)
 - [Technical Design Document contract](../guides/product-documentation-process.md#technical-design-document)
 - [Behavioral acceptance](../guides/product-documentation-process.md#behavioral-acceptance)
+- [Acceptance-test boundaries](../guides/product-documentation-process.md#acceptance-test-boundaries)
 - [Technical contracts and verification](../guides/product-documentation-process.md#technical-contracts-and-verification)
 - [Non-goals and boundaries](../guides/product-documentation-process.md#non-goals-and-boundaries)
 
@@ -25,6 +26,8 @@ Find consequential defects that would cause an implementer or downstream task pl
 - [Decisions](../guides/product-documentation-process.md#decisions)
 - [Reference over repetition](../guides/product-documentation-process.md#reference-over-repetition)
 - [Technical-writing standards](../guides/technical-writing-standards.md)
+- [Risk-based boundary selection](../guides/test-quality.md#choose-cases-and-boundaries-by-risk)
+- [Dependency fidelity](../guides/test-quality.md#keep-dependency-behavior-faithful)
 - [Communication rules](../guides/communication-policy.md#rules)
 
 ## Inputs
@@ -50,6 +53,7 @@ Check the candidate's lifecycle against the referenced table and transition rule
 5. **Check interfaces against the repository and governing contracts.** Verify `[EXISTS]` declarations against accessible source and assess whether `[PROPOSED]` declarations are concrete and compatible with their consumers. When an interface is unlabeled because its existence could not be verified, determine whether that uncertainty matters; if it does, require verification or an open decision tagged `[NEEDS YOUR CALL]`, and if it does not, leave it unlabeled. A source contradiction is a finding according to its downstream consequence. Missing evidence for an existence claim is a question or coverage limit unless the TDD itself presents the unverified claim as established fact.
    When checking whether interface and boundary prose specifies mechanisms and failures clearly, read [technical-writing standards](../guides/technical-writing-standards.md).
 6. **Check acceptance and verification.** Observable behavior must have one normative home: Gherkin by default or one justified alternative notation. Keep private mechanisms out of behavioral scenarios. Meaningful internal preconditions, success and failure postconditions, invariants, and partial-failure rules need technical contracts with verification criteria; simple obligations need a precise normative statement and a way to verify it. Do not require test files or an implementation work breakdown in the TDD.
+   Check the scenario-to-boundary mapping against the [acceptance-test-boundary contract](../guides/product-documentation-process.md#acceptance-test-boundaries), reading [risk-based boundary selection](../guides/test-quality.md#choose-cases-and-boundaries-by-risk) and [dependency fidelity](../guides/test-quality.md#keep-dependency-behavior-faithful) first; a different but justified choice of test level is not a defect.
 7. **Check downstream usability without issuing a readiness verdict.** Identify interfaces, state boundaries, failure ownership, or handoff claims that would force an implementer or later task planner to make a new product or architecture decision. Treat consequential `[NEEDS YOUR CALL]` choices and material unverified interfaces according to their demonstrated effect on that handoff. Planned work may establish a `[PROPOSED]` interface before dependents use it; the interface need not already exist.
 8. **Check that local fit does not foreclose the project's goals.** Trace the design to the product vision's durable direction and the feature-wide durable rules, not only the parent requirements, and flag a costly-to-reverse or de facto global choice — a persisted schema or format, an exported or shared interface, a wire or event shape, or a depended-on name — made implicitly or without a recorded tradeoff. Raise it as a finding only when you can show a stated durable goal it forecloses or makes materially more expensive, and distinguish a deferred-but-reversible choice, which is not a defect, from an irreversible one. A capability correctly not built yet is fine; a decision that paints the project into a corner is not. Do not manufacture speculative future needs; the foreclosed goal must be one the supplied vision or system design already states, and an unavailable vision is a coverage limit, not a defect.
    When a tradeoff creates a local design decision or changes an owning one, read [decisions](../guides/product-documentation-process.md#decisions).

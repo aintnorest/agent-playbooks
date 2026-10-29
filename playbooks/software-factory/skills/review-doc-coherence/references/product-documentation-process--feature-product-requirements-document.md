@@ -24,6 +24,8 @@ Keep the problem separate from the requirements: state what goes wrong and why i
 
 **Independence from downstream documents.** A design change reaches the PRD only when it changes behavior the user experiences. A PRD therefore never cites another document's revision, links into a system design, technical design, or plan, or tracks their progress: no spikes, verification status, or notes that the design must confirm something. When a requirement depends on something the design must prove, state the product need in the requirement; the design records how it is met and verified. A PRD's `## Status` narrows the general rule in [document state and revision](skill://review-doc-coherence/references/product-documentation-process--document-state-and-revision.md): it describes only this PRD's scope and what remains open, not parent revisions, reviews, or a revision history.
 
+Prototype artifacts are not requirements. State developer-selected behavior and acceptance intent in the PRD independently, without prototype references or instructions to match a demonstration.
+
 **Excludes:**
 
 - technical components;

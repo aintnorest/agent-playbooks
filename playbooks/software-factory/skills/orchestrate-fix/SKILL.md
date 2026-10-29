@@ -54,7 +54,7 @@ Keep a durable ledger outside tracked source with the issue identity, governing 
 Define two execute-only worker packets, each with explicit allowed files, non-goals, governing behavior, commands, and expected observations. Use stable issue-local task IDs in the ledger, not invented plan entries.
 
 - **Regression test.** Supply the issue's expected and actual behavior, governing sections, interfaces, and starting state, but no diagnosis or fix design, so the test's expected values come from the documents rather than from the fix's reasoning. The test must fail on the unfixed base because the specified behavior is missing; an unrelated failure is not regression evidence.
-- **Fix.** Assign it to a different worker, based on the integrated regression test. The fix makes the regression pass without editing it; a fix worker that believes the test is wrong reports why instead of changing it. Diagnose that report against the governing sections: a wrong test returns to a regression worker, and a wrong documented expectation is refused as in step 1.
+- **Fix.** Assign it to a different worker, based on the integrated regression test. Read [repair diagnosis](skill://orchestrate-fix/references/product-documentation-process--repair-diagnosis.md) before preparing this packet and include it as required reading for the fix worker only. The fix makes the regression pass without editing it; a fix worker that believes the test is wrong reports why instead of changing it. Diagnose that report against the governing sections: a wrong test returns to a regression worker, and a wrong documented expectation is refused as in step 1.
 
 ### 4. Create worktrees and delegate the fix
 
@@ -86,6 +86,7 @@ For a delivered fix, return:
 - **Delivered branch:** integration branch, checkout, base and final commit, and retrievable ledger/evidence.
 - **Validation evidence:** exact exercised commands, tested commits, red and green regression results, required checks and surface exercises; distinguish failures, unavailable checks, and unexercised steps from passes.
 - **Review outcome:** rounds, finding decisions and rejection reasons, repairs and revalidation, remaining risks, and the reason no further review is needed.
+- **Merge danger:** the line specified by [developer validation](skill://orchestrate-fix/references/product-documentation-process--11-validate-and-close-the-milestone.md).
 - **Developer validation steps:** exact checkout, setup and configuration names without secrets, commands or UI actions, and expected observations; distinguish steps already exercised from developer-environment steps.
 - **Handoff state:** safe cleanup results, retained worktrees and reasons, and unresolved decisions. Developer validation remains with the caller; no document or issue completion transition occurs here.
 

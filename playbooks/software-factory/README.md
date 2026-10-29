@@ -24,6 +24,8 @@ To review how a project's documents work together, dispatch `review-doc-coherenc
 
 Document review uses harness-owned ledgers: blind full reviews continue until the document is settled, then scoped change checks verify accepted fixes and edits. Real Blocker/Major findings keep review going; a fixed accepted issue returning a second time stops dispatch until the developer answers. Coherence requires settled specialist review ledgers, and its edits receive change checks. See the [document review contract](guides/document-review.md).
 
+Two code-review additions are optional. `review-code-conformance-agent` is a trial blind audit for missing required behavior and unrequested observable effects, dispatched only under the [review cycle](guides/code-review.md#review-cycle)'s conditional trigger until its [maintainer qualification](guides/code-review.md#maintainer-qualification-for-the-spec-conformance-trial) supports more. `review-code-design-agent` also runs a [bounded deepening survey](guides/design-quality.md#bounded-deepening-surveys) on explicit request; its unproven ideas reach roadmap Later only as labelled hypotheses.
+
 To improve an agent from its real runs, dispatch `review-friction-agent` for it over a time window. It finds the agent's runs in OMP's session transcripts through the `collect_agent_runs` tool and reports friction as evidence records. Then dispatch `review-skill-agent` with those records and apply the corrections you choose; [failure-driven maintenance](guides/skill-design.md#failure-driven-maintenance) describes the loop.
 
 ## Changing the playbook

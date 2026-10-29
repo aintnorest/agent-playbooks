@@ -73,6 +73,7 @@ Judge severity by demonstrated impact at this document's boundary, not emphatic 
 - security and operational assumptions;
 - explicit tradeoff decisions;
 - observable acceptance in the notation selected under behavioral acceptance (see included section "Behavioral acceptance");
+- named acceptance-test boundaries (see included section "Acceptance-test boundaries") referencing the applicable scenarios;
 - technical contracts and verification criteria;
 - handoff state for the next slice.
 
@@ -108,6 +109,19 @@ Use the clauses consistently:
 - `Then` states an observable result, state transition, artifact, or failure.
 
 Do not use Gherkin for private implementation details such as a module name, database index, serializer library, or helper function.
+## Acceptance-test boundaries
+
+The TDD names the smallest sufficient set of acceptance-test boundaries. Prefer stable existing public interfaces, and choose each boundary's level by fault visibility, controllability, diagnostic value, and cost rather than height alone. Apply [risk-based boundary selection](skill://review-doc-technical-design/references/test-quality--choose-cases-and-boundaries-by-risk.md) and [dependency fidelity](skill://review-doc-technical-design/references/test-quality--keep-dependency-behavior-faithful.md).
+
+For each named boundary, record:
+
+- the scenarios it exercises, by identifier or name;
+- the stimulus and observable effects exercised through it, referencing the scenarios rather than restating their expected outcomes;
+- which dependencies stay real and which are replaced;
+- the relevant faults it can catch and those it cannot;
+- the complementary lower-level or real-provider checks that cover the missed faults or replaced dependencies, referencing existing checks where sufficient and naming any remaining gap.
+
+Observable expectations stay in their authoritative scenarios; this mapping is technical design, not a second acceptance list. Give each boundary a stable label so acceptance-test tasks can reference it. The mapping guides acceptance-test tasks without forbidding justified tests elsewhere, and names no test files or work breakdown.
 ## Technical contracts and verification
 
 Use Design by Contract when an interface or state change has meaningful preconditions, postconditions, invariants, or partial-failure behavior. Use the obligation words defined by Request for Comments 2119 (RFC 2119) inside the contract.
@@ -180,6 +194,7 @@ Check the candidate's lifecycle against the referenced table and transition rule
 5. **Check interfaces against the repository and governing contracts.** Verify `[EXISTS]` declarations against accessible source and assess whether `[PROPOSED]` declarations are concrete and compatible with their consumers. When an interface is unlabeled because its existence could not be verified, determine whether that uncertainty matters; if it does, require verification or an open decision tagged `[NEEDS YOUR CALL]`, and if it does not, leave it unlabeled. A source contradiction is a finding according to its downstream consequence. Missing evidence for an existence claim is a question or coverage limit unless the TDD itself presents the unverified claim as established fact.
    When checking whether interface and boundary prose specifies mechanisms and failures clearly, read [technical-writing standards](skill://review-doc-technical-design/references/technical-writing-standards.md).
 6. **Check acceptance and verification.** Observable behavior must have one normative home: Gherkin by default or one justified alternative notation. Keep private mechanisms out of behavioral scenarios. Meaningful internal preconditions, success and failure postconditions, invariants, and partial-failure rules need technical contracts with verification criteria; simple obligations need a precise normative statement and a way to verify it. Do not require test files or an implementation work breakdown in the TDD.
+   Check the scenario-to-boundary mapping against the acceptance-test-boundary contract (see included section "Acceptance-test boundaries"), reading [risk-based boundary selection](skill://review-doc-technical-design/references/test-quality--choose-cases-and-boundaries-by-risk.md) and [dependency fidelity](skill://review-doc-technical-design/references/test-quality--keep-dependency-behavior-faithful.md) first; a different but justified choice of test level is not a defect.
 7. **Check downstream usability without issuing a readiness verdict.** Identify interfaces, state boundaries, failure ownership, or handoff claims that would force an implementer or later task planner to make a new product or architecture decision. Treat consequential `[NEEDS YOUR CALL]` choices and material unverified interfaces according to their demonstrated effect on that handoff. Planned work may establish a `[PROPOSED]` interface before dependents use it; the interface need not already exist.
 8. **Check that local fit does not foreclose the project's goals.** Trace the design to the product vision's durable direction and the feature-wide durable rules, not only the parent requirements, and flag a costly-to-reverse or de facto global choice — a persisted schema or format, an exported or shared interface, a wire or event shape, or a depended-on name — made implicitly or without a recorded tradeoff. Raise it as a finding only when you can show a stated durable goal it forecloses or makes materially more expensive, and distinguish a deferred-but-reversible choice, which is not a defect, from an irreversible one. A capability correctly not built yet is fine; a decision that paints the project into a corner is not. Do not manufacture speculative future needs; the foreclosed goal must be one the supplied vision or system design already states, and an unavailable vision is a coverage limit, not a defect.
    When a tradeoff creates a local design decision or changes an owning one, read [decisions](skill://review-doc-technical-design/references/product-documentation-process--decisions.md).

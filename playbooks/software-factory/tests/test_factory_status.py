@@ -77,6 +77,23 @@ class FactoryStatusTests(unittest.TestCase):
         self.manifest.write_text("{}")
         self.assertTrue(self.status()["optedIn"])
 
+    def test_optional_glossary_does_not_change_status_or_gates(self):
+        for ready in (False, True):
+            with self.subTest(ready=ready):
+                if ready:
+                    self.globals()
+                before = self.status()
+                glossary = self.repo / "docs/glossary.md"
+                glossary.write_text(
+                    "# Glossary\n\n"
+                    "| Term | Bounded context | Brief meaning | Authoritative source |\n"
+                    "| --- | --- | --- | --- |\n"
+                    "| Account | Billing | Billing identity. | [Owner](architecture.md#accounts) |\n",
+                    encoding="utf-8",
+                )
+                self.assertEqual(self.status(), before)
+                glossary.unlink()
+
     def test_empty_project_vision_architecture_then_prd_selection(self):
         status = self.assert_next("Create docs/product-vision.md.")
         self.assertEqual(status, {"optedIn": True, "feature": None, "currentSlice": None,

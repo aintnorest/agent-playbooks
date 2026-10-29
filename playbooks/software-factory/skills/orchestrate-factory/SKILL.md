@@ -35,6 +35,8 @@ Drive a consuming project's software factory from developer-selected scope throu
 
 Re-read this skill after any compaction and whenever its rules are not in your context.
 
+When a consequential factual design question remains after source and type inspection, including a drafter's spike request, read [technical spikes](skill://orchestrate-factory/references/technical-writing-standards--technical-spikes.md) and [disposable experiments](skill://orchestrate-factory/references/product-documentation-process--git-workflow.md) before dispatching the experiment. Own its handoff, evidence retention, and return to the owning drafter; its result is evidence, not document acceptance.
+
 Before any developer-facing message, read and apply [communication rules](skill://orchestrate-factory/references/communication-policy--rules.md), including Gate requests. Before collecting an interactive decision, read [OMP developer requests and ask](skill://orchestrate-factory/references/omp--developer-requests-and-omps-built-in-ask.md). Validate and render consequential requests through `request_developer`; this session owns the subsequent `ask` or explicit-reply wait. Supply subagents self-contained targets, authority, constraints, and return requirements; require decisions to return here rather than asking the developer.
 
 ### 1. Establish or resume the consuming project
@@ -59,7 +61,11 @@ On a status request call `factory_status` and `review_ledger status`, combining 
 
 ### 3. Ask for the next feature
 
+Only on an explicit developer request for a codebase deepening survey, read [bounded deepening surveys](skill://orchestrate-factory/references/design-quality--bounded-deepening-surveys.md), dispatch `review-code-design-agent` with the bounded snapshot scope and any history you collected, and read its complete report. Keep candidates only under the [roadmap](skill://orchestrate-factory/references/product-documentation-process--roadmap.md) contract, then resume the preserved work or scope selection.
+
 When no unfinished feature or selected fix needs continuation, read roadmap Now and Next items. Render the scope-selection request and ask the developer to choose the next feature or proof of concept, offering those items and allowing their own scope. Do not select on their behalf. Carry the chosen scope and constraints into steps 4–6.
+
+Before any drafting dispatch in steps 4–7, including when resuming at one of those steps, read and apply [intent before drafting](skill://orchestrate-factory/references/product-documentation-process--intent-before-drafting.md). Include resolved choices and remaining provisional assumptions in the drafter's handoff.
 
 **Complete when:** an explicit developer answer selects scope. Without an answer, end this turn with the request and expected next step.
 
@@ -143,7 +149,7 @@ Replan only unfinished work with `draft-implementation-plan-agent`, preserving c
 
 ### 15. Obtain developer validation
 
-Read [validate and close](skill://orchestrate-factory/references/product-documentation-process--11-validate-and-close-the-milestone.md) and Gate requests in [communication rules](skill://orchestrate-factory/references/communication-policy--rules.md). Present what was delivered, how it went, corrections, remaining risks, exact branch/location and validation actions with expected observations in PRD requirement/acceptance-intent terms, not TDD scenario names or code. Include the guide's per-requirement evidence table and three separate result lines; name requirements covered by each developer-only step and distinguish them from exercised evidence. Render the validation request and wait for explicit confirmation that it works. This is validation, not an invented product-document approval gate.
+Read [validate and close](skill://orchestrate-factory/references/product-documentation-process--11-validate-and-close-the-milestone.md) and Gate requests in [communication rules](skill://orchestrate-factory/references/communication-policy--rules.md). Present what was delivered, how it went, corrections, remaining risks, exact branch/location and validation actions with expected observations in PRD requirement/acceptance-intent terms, not TDD scenario names or code. Include the guide's per-requirement evidence table, three separate result lines, and merge-danger line; name requirements covered by each developer-only step and distinguish them from exercised evidence. Render the validation request and wait for explicit confirmation that it works. This is validation, not an invented product-document approval gate.
 
 **Complete when:** the developer explicitly confirms success and step 17 can run, or failure routes to step 16. Without a response, end this turn awaiting validation; keep documents active.
 

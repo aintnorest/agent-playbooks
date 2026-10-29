@@ -100,16 +100,32 @@
       {"request": "Draft the implementation task DAG for the accepted EXPORT TDD", "expected": "draft-implementation-plan-agent"}
     ]
   },
+  "review-code-conformance-agent": {
+    "positive": [
+      "Audit the EXPORT implementation for required behavior it omitted or only partly delivers",
+      "Check whether this document export diff adds observable behavior outside the approved feature scope",
+      "Compare the implemented export flow with the approved PRD and scenarios without the author's explanation"
+    ],
+    "negative": [
+      {"request": "Review Rust ownership and error behavior in the export code", "expected": "review-code-rust-agent"},
+      {"request": "Check whether every export entry point enforces the architecture's per-user isolation invariant", "expected": "review-code-invariants-agent"},
+      {"request": "Assess whether the export tests would catch a partial implementation", "expected": "review-code-tests-agent"},
+      {"request": "Review the EXPORT PRD itself for incomplete acceptance intent", "expected": "review-doc-prd-agent"}
+    ]
+  },
   "review-code-design-agent": {
     "positive": [
       "Review design and maintainability across the EXPORT TypeScript and Rust modules",
       "Trace control and data flow complexity in the export pipeline and report concrete change costs",
-      "Check whether API boundaries and policy ownership in this feature impose avoidable maintenance costs"
+      "Check whether API boundaries and policy ownership in this feature impose avoidable maintenance costs",
+      "Survey the EXPORT codebase for a few evidence-backed simplification candidates without changing files",
+      "Find codebase deepening candidates and separate demonstrated burdens from unvalidated ideas"
     ],
     "negative": [
       {"request": "Review Rust ownership and error behavior in the export code", "expected": "review-code-rust-agent"},
       {"request": "Assess whether export tests catch regressions", "expected": "review-code-tests-agent"},
-      {"request": "Find obsolete export paths with no supported consumers", "expected": "review-code-unused-agent"}
+      {"request": "Find obsolete export paths with no supported consumers", "expected": "review-code-unused-agent"},
+      {"request": "Refactor the EXPORT modules now and change their callers", "expected": null}
     ]
   },
   "review-code-invariants-agent": {

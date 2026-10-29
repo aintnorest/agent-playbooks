@@ -18,6 +18,8 @@ Drive a consuming project's software factory from developer-selected scope throu
 - [OMP developer requests and ask](../integrations/omp.md#developer-requests-and-omps-built-in-ask)
 - [Software factory integration](../integrations/omp.md#software-factory)
 - [Git workflow](../guides/product-documentation-process.md#git-workflow)
+- [Technical spikes](../guides/technical-writing-standards.md#technical-spikes)
+- [Intent before drafting](../guides/product-documentation-process.md#intent-before-drafting)
 - [Approvals](../guides/product-documentation-process.md#approvals)
 - [Document state and revision](../guides/product-documentation-process.md#document-state-and-revision)
 - [Independent review context](../guides/document-review.md#independent-review-context)
@@ -40,6 +42,8 @@ Drive a consuming project's software factory from developer-selected scope throu
 - [Bounded issues and design halts](../guides/product-documentation-process.md#6-handle-bounded-issues-halt-for-significant-design-changes)
 - [Fixes after delivery](../guides/product-documentation-process.md#fixes-after-delivery)
 - [Feature notes](../guides/product-documentation-process.md#feature-notes)
+- [Roadmap](../guides/product-documentation-process.md#roadmap)
+- [Bounded deepening surveys](../guides/design-quality.md#bounded-deepening-surveys)
 
 ## Inputs
 
@@ -50,6 +54,8 @@ Drive a consuming project's software factory from developer-selected scope throu
 ## Instructions
 
 Re-read this skill after any compaction and whenever its rules are not in your context.
+
+When a consequential factual design question remains after source and type inspection, including a drafter's spike request, read [technical spikes](../guides/technical-writing-standards.md#technical-spikes) and [disposable experiments](../guides/product-documentation-process.md#disposable-experiments) before dispatching the experiment. Own its handoff, evidence retention, and return to the owning drafter; its result is evidence, not document acceptance.
 
 Before any developer-facing message, read and apply [communication rules](../guides/communication-policy.md#rules), including Gate requests. Before collecting an interactive decision, read [OMP developer requests and ask](../integrations/omp.md#developer-requests-and-omps-built-in-ask). Validate and render consequential requests through `request_developer`; this session owns the subsequent `ask` or explicit-reply wait. Supply subagents self-contained targets, authority, constraints, and return requirements; require decisions to return here rather than asking the developer.
 
@@ -75,7 +81,11 @@ On a status request call `factory_status` and `review_ledger status`, combining 
 
 ### 3. Ask for the next feature
 
+Only on an explicit developer request for a codebase deepening survey, read [bounded deepening surveys](../guides/design-quality.md#bounded-deepening-surveys), dispatch `review-code-design-agent` with the bounded snapshot scope and any history you collected, and read its complete report. Keep candidates only under the [roadmap](../guides/product-documentation-process.md#roadmap) contract, then resume the preserved work or scope selection.
+
 When no unfinished feature or selected fix needs continuation, read roadmap Now and Next items. Render the scope-selection request and ask the developer to choose the next feature or proof of concept, offering those items and allowing their own scope. Do not select on their behalf. Carry the chosen scope and constraints into steps 4–6.
+
+Before any drafting dispatch in steps 4–7, including when resuming at one of those steps, read and apply [intent before drafting](../guides/product-documentation-process.md#intent-before-drafting). Include resolved choices and remaining provisional assumptions in the drafter's handoff.
 
 **Complete when:** an explicit developer answer selects scope. Without an answer, end this turn with the request and expected next step.
 
@@ -159,7 +169,7 @@ Replan only unfinished work with `draft-implementation-plan-agent`, preserving c
 
 ### 15. Obtain developer validation
 
-Read [validate and close](../guides/product-documentation-process.md#11-validate-and-close-the-milestone) and Gate requests in [communication rules](../guides/communication-policy.md#rules). Present what was delivered, how it went, corrections, remaining risks, exact branch/location and validation actions with expected observations in PRD requirement/acceptance-intent terms, not TDD scenario names or code. Include the guide's per-requirement evidence table and three separate result lines; name requirements covered by each developer-only step and distinguish them from exercised evidence. Render the validation request and wait for explicit confirmation that it works. This is validation, not an invented product-document approval gate.
+Read [validate and close](../guides/product-documentation-process.md#11-validate-and-close-the-milestone) and Gate requests in [communication rules](../guides/communication-policy.md#rules). Present what was delivered, how it went, corrections, remaining risks, exact branch/location and validation actions with expected observations in PRD requirement/acceptance-intent terms, not TDD scenario names or code. Include the guide's per-requirement evidence table, three separate result lines, and merge-danger line; name requirements covered by each developer-only step and distinguish them from exercised evidence. Render the validation request and wait for explicit confirmation that it works. This is validation, not an invented product-document approval gate.
 
 **Complete when:** the developer explicitly confirms success and step 17 can run, or failure routes to step 16. Without a response, end this turn awaiting validation; keep documents active.
 
