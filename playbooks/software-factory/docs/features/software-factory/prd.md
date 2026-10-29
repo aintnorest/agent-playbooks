@@ -116,7 +116,7 @@ Requirement identifiers use the prefix `SF`, for "software factory".
 
 ### Fixes after delivery (US-12)
 
-- **SF-057** A problem found after a slice is done is recorded as a known issue to fix later: in the repository's Beads tracker when the repository uses Beads, and otherwise as an issue in the roadmap. It does not interrupt current work unless the developer says so.
+- **SF-057** A problem found after a slice is done is recorded as a known issue to fix later, in the roadmap. It does not interrupt current work unless the developer says so.
 - **SF-058** A known issue is fixed either on its own or as part of a new slice, as the developer chooses.
 - **SF-059** A fix made on its own brings the code back in line with what the documents already say, and adds a test that would have caught the problem.
 - **SF-060** A fix made on its own goes through the same code reviews, cycle limit, and developer validation as a slice (SF-049 to SF-054).

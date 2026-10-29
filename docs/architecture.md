@@ -37,7 +37,7 @@ One Git repository holds every playbook, each as its own self-contained OMP exte
   - `playbooks/software-factory/` [EXISTS] — the Software Factory playbook.
 - `core/` [PROPOSED] — shared machinery and guidance, created only when a second playbook needs something the first already has.
 - `docs/` [EXISTS] — this repository's own product vision, architecture, and working notes; nothing here is loaded at runtime.
-- Root files shared by every package: `README.md` [EXISTS] (consumer install, upgrade, and local-checkout steps, plus contributor workflow), `lefthook.yml` [EXISTS], `mise.toml` [EXISTS] and `mise.lock` [EXISTS] (maintainer tool pins and tasks), `.rumdl.toml` [EXISTS], `LICENSE` [EXISTS], and `.beads/` [EXISTS] (maintainer issue tracking, never loaded by consumers).
+- Root files shared by every package: `README.md` [EXISTS] (consumer install, upgrade, and local-checkout steps, plus contributor workflow), `lefthook.yml` [EXISTS], `mise.toml` [EXISTS] and `mise.lock` [EXISTS] (maintainer tool pins and tasks), `.rumdl.toml` [EXISTS], and `LICENSE` [EXISTS].
 
 ## Boundaries and dependency rules
 

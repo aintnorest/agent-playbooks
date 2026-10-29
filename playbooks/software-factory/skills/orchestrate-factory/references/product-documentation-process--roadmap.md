@@ -13,7 +13,7 @@ Source: guides/product-documentation-process.md#roadmap
 - **Next:** ideas likely to come next. Any level of detail.
 - **Later:** ideas worth keeping. A single line is enough.
 - **Done:** finished features, each with its name, start date, and finish date.
-- **Known issues:** problems found after delivery that are waiting for a fix when the repository has no `.beads/` tracker.
+- **Known issues:** problems found after delivery that are waiting for a fix.
 
 **Rules:**
 

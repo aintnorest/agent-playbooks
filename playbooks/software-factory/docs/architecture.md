@@ -44,7 +44,7 @@ The Playbook is the package at `playbooks/software-factory/` in the `agent-playb
 - `research/` [EXISTS] — evidence notes that inform guidance and never govern it.
 - `docs/` [EXISTS] — the Playbook's own product documents.
 - Package root files: `omp-extension.ts` [EXISTS] (contract tools, contract hooks, and developer commands), `omp-settings.yml` [EXISTS] (OMP settings the agents need), `package.json` [EXISTS] and `bun.lock` [EXISTS] (extension manifest and locked development dependency), `VERSION` [EXISTS], `README.md` [EXISTS].
-- Repository root files shared by every package: `lefthook.yml` [EXISTS] (Git hooks), `mise.toml` [EXISTS] and `mise.lock` [EXISTS] (maintainer tool pins and tasks), `.rumdl.toml` [EXISTS] (Markdown check configuration), `LICENSE` [EXISTS], and the maintainer's issue-tracker state in `.beads/` [EXISTS], which Git ignores and consumers never load.
+- Repository root files shared by every package: `lefthook.yml` [EXISTS] (Git hooks), `mise.toml` [EXISTS] and `mise.lock` [EXISTS] (maintainer tool pins and tasks), `.rumdl.toml` [EXISTS] (Markdown check configuration), and `LICENSE` [EXISTS].
 
 ## Content flow
 

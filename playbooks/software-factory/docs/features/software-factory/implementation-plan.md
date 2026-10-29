@@ -212,7 +212,7 @@ Built from `factory-status.py`:
     - The post-integration review cycle links T10.
     - No `done` transitions.
   - **Lightweight path** (L82–L86) and **frozen-document rule** (L119–L121) become the post-delivery fix path:
-    - known issues go to Beads when the repository has `.beads/`, otherwise to the roadmap's Known issues section;
+    - known issues go to the roadmap's Known issues section;
     - a standalone fix restores documented behavior, adds a regression test, and goes through the review cycle and developer validation;
     - wrong documented behavior needs a new slice;
     - a fix-only slice adds a TDD and plan without a system design.
@@ -327,9 +327,9 @@ Built from `factory-status.py`:
 
 This repository is not a factory project and is not migrated: its own documents keep their current frontmatter. The migration guide (T13a) is for consumer repositories only.
 
-- **T19 — Beads rule.** Target: `~/.omp/agent/AGENTS.md`, outside the repository.
-  - Change: remove the rule that limits Beads to explicit requests, keeping the `bd where` and `bd prime` discovery steps.
-  - Done when the file no longer forbids agents from recording issues in Beads.
+- **T19 — Beads discovery.** Target: `~/.omp/agent/AGENTS.md`, outside the repository.
+  - Change: remove the Beads section; known issues are recorded in the roadmap.
+  - Done when the file names no Beads steps.
   - Covers SF-057.
 
 ### Phase 6: verification

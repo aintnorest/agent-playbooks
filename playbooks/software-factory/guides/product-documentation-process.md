@@ -89,7 +89,7 @@ Use the full-feature workflow instead when the change introduces a material requ
 
 ## Fixes after delivery
 
-Record a problem found after a slice is `done` as a known issue in Beads when the repository has `.beads/`; otherwise record it in the roadmap's [Known issues](#roadmap) section. It does not interrupt current work unless the developer says so. The main session offers the developer a choice between a standalone fix and a new slice.
+Record a problem found after a slice is `done` as a known issue in the roadmap's [Known issues](#roadmap) section. It does not interrupt current work unless the developer says so. The main session offers the developer a choice between a standalone fix and a new slice.
 
 A standalone fix restores behavior the documents already specify and adds a regression test that would have caught the problem, written by a different worker from the fix. It goes through the same [code review cycle](code-review.md#review-cycle) and [developer validation](#11-validate-and-close-the-milestone) as a slice. Do not revise frozen documents or create a PRD, system design, TDD, or plan merely to satisfy this path.
 
@@ -249,7 +249,7 @@ This document states each current system-wide rule without a separate decision r
 - **Next:** ideas likely to come next. Any level of detail.
 - **Later:** ideas worth keeping. A single line is enough.
 - **Done:** finished features, each with its name, start date, and finish date.
-- **Known issues:** problems found after delivery that are waiting for a fix when the repository has no `.beads/` tracker.
+- **Known issues:** problems found after delivery that are waiting for a fix.
 
 **Rules:**
 

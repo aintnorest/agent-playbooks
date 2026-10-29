@@ -3,7 +3,7 @@ Source: guides/product-documentation-process.md#fixes-after-delivery
 
 ## Fixes after delivery
 
-Record a problem found after a slice is `done` as a known issue in Beads when the repository has `.beads/`; otherwise record it in the roadmap's [Known issues](skill://orchestrate-factory/references/product-documentation-process--roadmap.md) section. It does not interrupt current work unless the developer says so. The main session offers the developer a choice between a standalone fix and a new slice.
+Record a problem found after a slice is `done` as a known issue in the roadmap's [Known issues](skill://orchestrate-factory/references/product-documentation-process--roadmap.md) section. It does not interrupt current work unless the developer says so. The main session offers the developer a choice between a standalone fix and a new slice.
 
 A standalone fix restores behavior the documents already specify and adds a regression test that would have caught the problem, written by a different worker from the fix. It goes through the same [code review cycle](skill://orchestrate-factory/references/code-review--review-cycle.md) and [developer validation](skill://orchestrate-factory/references/product-documentation-process--11-validate-and-close-the-milestone.md) as a slice. Do not revise frozen documents or create a PRD, system design, TDD, or plan merely to satisfy this path.
 

@@ -171,7 +171,7 @@ Only then arrange metadata-only `done` transitions for plan and TDD. Start the n
 
 ### 18. Record and offer a known-issue path
 
-For a problem found after delivery, read [fixes after delivery](skill://orchestrate-factory/references/product-documentation-process--fixes-after-delivery.md). Record it in the repository's Beads tracker when used, otherwise in roadmap Known issues. Keep current work uninterrupted unless the developer says otherwise. Render and offer the choice between a standalone fix and a new slice; if documented behavior is wrong, explain why a new slice is required rather than offering an invalid standalone correction.
+For a problem found after delivery, read [fixes after delivery](skill://orchestrate-factory/references/product-documentation-process--fixes-after-delivery.md). Record it in roadmap Known issues. Keep current work uninterrupted unless the developer says otherwise. Render and offer the choice between a standalone fix and a new slice; if documented behavior is wrong, explain why a new slice is required rather than offering an invalid standalone correction.
 
 For a selected standalone fix dispatch `orchestrate-fix-agent` with the issue, expected/actual behavior, governing contracts, and evidence; require a regression test, verification, the same review cycle/limit, and validation steps. Receive its report here and use steps 15–16 for developer validation without revising frozen documents or creating documents solely for the fix. Close the issue only after confirmed success.
 
