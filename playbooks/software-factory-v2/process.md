@@ -1,0 +1,63 @@
+# Software factory v2: process
+
+This file owns the flow: which steps exist, their order, where work enters, and how each step reaches the agent. Skills, prompts, goals and standing instructions own how one step is done, and refer to steps by the names here. Change the flow here first.
+
+Files: `standing/` for standing instructions, `prompts/` for prompts, `goals/` for goals, and `skills/<name>/SKILL.md` for skills in the open skill format.
+
+## Steps, in order
+
+1. `spike`: answer one factual question with a disposable experiment, before anything depends on it.
+2. `fresh-start`: for a new product or a rebuild, establish the vision with `define-vision`, turn everything already known into idea docs with `curate-ideas`, and choose the first thin end-to-end slice. The session's report shows where each source item landed.
+3. `define-vision`: create or sharpen the product vision: purpose, target users and their problems, principles, non-goals and success signals.
+4. `curate-ideas`: turn a stream of thoughts into idea docs and keep the set in order: one idea per file, merged or split so they don't overlap, and consistent with each other and the vision. With no new input, it checks the whole set.
+5. `refine-idea`: take one idea to decided, in conversation with the person: big questions answered, and slices that each have a one-line exit state a person can check. No edits before the person agrees.
+6. `build-slice`: build one decided idea's slices, one at a time, on the idea's branch. The person checks the work at checkpoints: the idea's end, every few slices for a large idea, and any slice that touches complex or regulated code, such as financial transactions or medical records under HIPAA. At each checkpoint they read the pull request or diff since the last one, try it and say OK, and only then does it merge to main. Per slice: an orchestrator writes a contract with proof items before any code; a separate test writer writes acceptance tests from the contract alone; implementers build to it; proof comes from the running product or real data; narrow reviewers on a different model family, re-run only when the fixes give a reason and never by count. Before each checkpoint, the reviewers look at all its slices together. The hand-off at each checkpoint gives the person enough understanding of what was built to own it. The idea's last slice moves any requirement that still binds into the architecture docs and tests, then deletes the idea doc.
+7. `migrate-docs`: once, at a natural boundary, move a project's heavy docs onto the light set: keep the vision, write architecture docs for what's built, turn unbuilt planned work into idea docs, and retire the old docs only after an inventory shows nothing still relevant was lost.
+8. `fix-bug`: at any time, reproduce, confirm the cause with evidence, and prove the fix.
+9. `improve-skill`: periodically, change a skill or this file, but only from evidence in real runs or research.
+
+`user-communication` applies to every step and every report to the person: see [standing/user-communication.md](standing/user-communication.md).
+
+## Where work enters
+
+**Starting fresh.** The start is obvious, so no orientation is needed, unless the project already has active work in it; then it's a return to a project.
+
+- A proof of concept: `spike`. Keep the answer, not the code.
+- A new product or minimum viable product: `fresh-start`.
+- A rebuild: `fresh-start`, using the old system and its postmortem as sources. The first slice runs on the hardest known real input.
+
+**Returning to a project.** Run [orient](prompts/orient.md).
+
+- Work in progress, including the next planned part of a feature that is already decided: resume the plan governing it, in that plan's own terms. At a natural boundary, such as the end of a slice, `migrate-docs` becomes an option for the person to choose; never mid-flight.
+- Next feature, light docs (small vision, architecture of what's built, idea docs): `refine-idea`, or `build-slice` if the idea is already decided and sliced, whatever the project calls that state.
+- Next feature, code without docs: `refine-idea`. Write only what the feature needs: a short architecture note for the area touched, and vision decisions the feature depends on.
+- Next feature, heavy docs (vision, requirements, system design, technical designs, plans): `migrate-docs` once, then continue as light docs.
+- Something broke: `fix-bug`.
+
+## Documents
+
+- **Product vision:** small and durable; the lens for every step, and the home of most rules that bind future work.
+- **Idea docs:** start short and get refined over time; decided questions, requirements (including technical limits) and slices once shaped; deleted after the last slice ships.
+- **Architecture docs:** what is built, written as slices land, including requirements that still bind it.
+- **Project rules (optional):** guarantees and contracts a project chooses to state. The environment enforces them, not this playbook.
+
+## How each step reaches the agent
+
+What matters is when the content enters the agent's context, whether it survives compaction, and what it costs on every turn.
+
+- **Standing instruction:** `user-communication`. Always loaded through the harness's personal instructions, and it survives compaction. It costs context on every turn, so it stays around ten lines. The decision structure itself belongs in the harness's decision tool where that tool can check it.
+- **Goal:** the session's objective, in the five-part shape below, handed to the harness's goal feature. It survives compaction and keeps the session going. Used for sessions likely to run long enough to compact: `fresh-start`, `migrate-docs` and `build-slice`. Their detailed procedures live in skills and files the goal tells the agent to re-read.
+- **Prompt:** `orient`, `refine-idea`. Pasted to start a session. Compaction summarizes it, so its goal should tell the agent to re-read anything it must keep.
+- **Skill:** `spike`, `define-vision`, `curate-ideas`, `fix-bug`, `improve-skill`; for `build-slice`, the orchestrator's procedure and one skill per sub-agent role (writing acceptance tests, implementing to a contract, each review lens). Loaded only when the step or sub-agent needs it.
+- **File re-read:** this process, the session journal, idea docs. Durable memory across compaction, when the goal says to re-read it.
+
+## Goals and hand-offs
+
+Every session goal, skill and sub-agent hand-off states five parts: **Goal; Done when; Stop and return early when; Returns; Not this job.** A harness goal feature such as `/goal` keeps a session going, and its done-when is what that judgment is made against. Sub-agents get theirs in the hand-off, because they have no goal feature of their own.
+
+## Changing the process
+
+- Change this file first, then the skills and prompts that use the step names you changed. Steps are identified by their names here.
+- Change it from evidence: a real run where the process failed or slowed the work, or research.
+- Work in flight keeps the process it started under and adopts a change at its next boundary.
+- Say why in the commit message. This file holds only the current process.

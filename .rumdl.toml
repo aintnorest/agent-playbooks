@@ -1,5 +1,5 @@
 [global]
 # Prose uses semantic (paragraph) lines; agent bodies start after YAML metadata.
 disable = ["MD013", "MD041"]
-# Generated skills are checked through their sources.
-exclude = ["playbooks/*/skills/**"]
+# Generated skills are checked through their sources (software-factory v1 only; v2 skills are hand-written).
+exclude = ["playbooks/software-factory/skills/**"]
