@@ -1,6 +1,6 @@
 ---
 name: review-code-unused
-description: Review consequential unused declarations, dead paths and obsolete first-party implementations in TypeScript, Rust and Python with reachability evidence. Use as a build-slice reviewer sub-agent for unused and obsolete code. Not for test effectiveness (review-code-tests) or general design quality (review-code-design).
+description: Review consequential unused declarations, dead paths and obsolete first-party implementations in TypeScript, Rust and Python with reachability evidence. Use as a build-slice reviewer sub-agent for unused and obsolete code. Not for test effectiveness (review-code-tests), naming and comments on live code (review-code-readability) or general design quality (review-code-design).
 ---
 
 # Review unused and obsolete code

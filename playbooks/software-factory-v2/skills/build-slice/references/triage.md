@@ -8,7 +8,7 @@ Record in the journal: finding ID, plain-language finding, category (defect, opt
 
 Record each lens's yield: accepted, rejected and duplicate findings, with the actual reviewer model, so the person can judge its value.
 
-Act only on falsifiable evidence: a reproducer, reachable counterexample, violated invariant or concrete path. Optional improvements are not defects; product decisions go to the person. Judge evidence against the contract, vision, actual execution and accepted trade-offs. Reviewer severity informs triage; it is not an instruction to implement a proposal. Reject unsupported claims, preferences and unnecessary scope expansion with a concrete reason, not a bare dismissal. Resolve consequential questions and coverage limits before presenting the slice as ready. A finding that changes product behavior goes to the person, not to a worker as an assumed decision.
+Act only on falsifiable evidence: a reproducer, reachable counterexample, violated invariant or concrete path. Optional improvements are not defects, but a maintainability finding that shows a present burden, such as a name or comment a reader would concretely misread, is one. Product decisions go to the person. Judge evidence against the contract, vision, actual execution and accepted trade-offs. Reviewer severity informs triage; it is not an instruction to implement a proposal. Reject unsupported claims, preferences and unnecessary scope expansion with a concrete reason, not a bare dismissal. Resolve consequential questions and coverage limits before presenting the slice as ready. A finding that changes product behavior goes to the person, not to a worker as an assumed decision.
 
 ## Repair accepted findings
 

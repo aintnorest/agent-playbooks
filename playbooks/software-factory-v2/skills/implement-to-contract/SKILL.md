@@ -23,6 +23,8 @@ Use a worktree or the harness's private clone when available; use only the assig
 
 Follow existing patterns, including design-system components, tokens and conventions before adding new ones. Implement the whole assigned behaviour, not just the visible examples. Stay inside the contract's files and scope; return a request with the needed files or interface change and why, rather than expanding either yourself.
 
+Write for a reader new to the code. Name files, functions and values for what they do, in the project's terms for its concepts. Give a file a one- or two-line header when its name doesn't say its whole job. Comment why non-obvious code is written as it is, including compact syntax a reader must decode, ordering obligations and chosen values; obvious code needs no comment. Split a file by area once it covers several.
+
 Write your own unit tests from the contract, using the [author guidance](references/tests-and-repairs.md#write-your-own-unit-tests) before writing them. Expected values must be independent of the implementation: tests that repeat its calculations can preserve its bugs. Protect plausible faults and failure states, not merely the happy path.
 
 Run the protected acceptance tests, your unit tests and required project checks under the hand-off's scheduling rules. Return unavailable checks as gaps, not passes. A suspected wrong acceptance test means stop and return its location, contract passage, expected versus observed outcome and supporting evidence to the orchestrator; don't edit the test, fixtures or configuration to bypass it. Only purely mechanical acceptance-test edits may be authorised by the orchestrator, with before/after recorded; expected-outcome changes return to the writer.

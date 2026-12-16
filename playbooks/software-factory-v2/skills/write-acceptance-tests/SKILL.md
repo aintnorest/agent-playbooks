@@ -24,6 +24,7 @@ Use the contract as specification; you may read existing code and repository con
 3. Derive expected values from the contract, hand calculations, independently validated fixtures or justified domain laws, never production helpers or recorded current output. Assert specific results and errors, relevant state after failure, and consequential edge cases. Assert interactions only when the interaction itself is contractual.
 4. Keep the behaviour under test real. Doubles must preserve dependency semantics the test relies on: effects, error shapes, ordering, partial results and downstream data. A replaced boundary proves consumer assumptions, not provider behaviour; name any gap without a real-counterpart or verified-contract check.
 5. Follow existing conventions. Control time, randomness and shared state; isolate resources and await asynchronous work. Failures should identify the case and expected-versus-actual difference. Keep expected values visible. Multiple assertions can protect one behaviour: smells prompt review, not automatic splitting.
+6. Keep each test file to one area a reader can scan, with a title naming that area; split by area before a file passes about 400 lines unless it's one cohesive table of cases. Name tests for the behaviour and condition, and comment setup or expected values whose reason isn't visible.
 
 ## Show the right red, then return
 

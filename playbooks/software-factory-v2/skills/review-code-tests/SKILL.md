@@ -1,6 +1,6 @@
 ---
 name: review-code-tests
-description: Review whether acceptance and implementer unit tests credibly protect intended behavior in the candidate. Use as a build-slice reviewer sub-agent for test effectiveness and verification coverage. Not for unused code (review-code-unused) or production language defects (review-code-typescript, review-code-rust, review-code-python).
+description: Review whether acceptance and implementer unit tests credibly protect intended behavior in the candidate. Use as a build-slice reviewer sub-agent for test effectiveness and verification coverage. Not for test names, comments and file layout (review-code-readability), unused code (review-code-unused) or production language defects (review-code-typescript, review-code-rust, review-code-python).
 ---
 
 # Review test quality
