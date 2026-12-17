@@ -5,11 +5,11 @@ A decision record keeps why a lasting decision was made, and what was turned dow
 - **File:** one per decision, never a running log, at `docs/decisions/YYYYMMDD-HHMM-<slug>.md`. No running numbers: agents committing in parallel give two records the same number.
 - **Length:** under a page. Leave out empty sections.
 - **Wording:** the agent drafts it clearly and the person confirms it before it's kept; their casual wording is never committed. If a record turns out to lose something, the fix is more context in the record.
-- **Status:** `Proposed` while it awaits the person's confirmation, then `Accepted`. A record is never edited except its status. A change of mind is a new record that names the old one in `supersedes`, and the old one's status becomes `Superseded by <file>`.
+- **Status:** `Proposed` while it awaits the person's confirmation on an unmerged branch, then `Accepted`. A record is never edited except its status. A change of mind is a new record that names the old one in `supersedes`, and the old one's status becomes `Superseded by <file>`.
 
 It has:
 
-- A header with status, date, who decided, who drafted it and from which idea (or alongside which vision edit), what it supersedes, and where the rule lives.
+- A header with status, the date the decision was made (the file name's time is the same moment), who decided (the person, or the agent with who accepted it), who drafted it and from which idea (or alongside which vision edit), what it supersedes, and where the rule lives.
 - A one-sentence summary: "For X, we chose A over B, so that C, accepting D."
 - Context, Decision, Alternatives (each with why not), and Consequences.
 

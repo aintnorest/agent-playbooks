@@ -32,7 +32,7 @@ If source inspection cannot verify a claim about a library or the data that a sl
 
 Propose end-to-end, independently demonstrable slices, not technical layers. Each gets a one-line exit state saying what I can do and observe. Aim for under about 1,000 changed lines excluding tests; going over is fine. An exit state approaching 60 words signals a split. Don't manufacture divisions.
 
-Ask me where I want to check the work before a merge: always at the idea's end and at any slice that touches complex or regulated code, such as financial transactions or medical records under HIPAA. For a large idea, propose a checkpoint every few slices. Mark the checkpoints I choose on the slices; each one ends a build session.
+Unless the idea already records it, ask me where I want to check the work before a merge: always at the idea's end and at any slice that touches complex or regulated code, such as financial transactions or medical records under HIPAA. For a large idea, propose a checkpoint every few slices. Mark the checkpoints I choose on the slices; each one ends a build session.
 
 If I chose to sign off contracts and test plans too, write each slice's contract in the idea once its slices are agreed, in the [slice contract](../skills/build-slice/references/slice-contract.md)'s shape; its proof items are the test plan. `build-slice` starts from them.
 

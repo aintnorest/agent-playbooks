@@ -14,7 +14,7 @@ Create a journal in my scratch area, or a temporary folder if its location is un
 
 ## Account for the old set before retiring it
 
-Before inventorying, tell me what this session hands over (the new docs, the old-section inventory, the diff and the retirement) and when I validate them; if this message doesn't say, ask me. The session ends at that sign-off.
+Before inventorying, tell me what this session hands over (the new docs, the old-section inventory, the diff and the retirement) and when I validate them; if this message doesn't say, ask me. The session ends at the sign-off we settle on here; approvals along the way don't end it.
 
 1. **Check the boundary first.** Read project instructions, docs and recent repository activity. Confirm heavy docs exist and no slice is in progress, including work on another branch or worktree. If work is mid-flight, stop: resume its governing plan, not this migration. If docs changed in the last hour or so and another session may own them, stop until ownership is confirmed.
 2. **Inventory the sources.** Include the vision, product requirements, architecture and system designs, per-slice technical designs, implementation plans, decision records, review/approval ledgers and task trackers, plus the current code. Account for every section and each distinct still-relevant statement within it. For large sets, use read-only sub-agents if you can start them; give each the process's five-part hand-off, a bounded source set and a request for locations, proposed homes, contradictions and unread material. Reconcile their findings yourself.

@@ -14,7 +14,7 @@ At the start, create a journal in my scratch area, or a temporary folder if its 
 
 ## Gather, agree, then choose
 
-Before gathering, tell me what this session hands over (the vision, idea docs with the source accounting, and the chosen first slice) and when I validate them; if this message doesn't say, ask me. The session ends at that sign-off.
+Before gathering, tell me what this session hands over (the vision, idea docs with the source accounting, and the chosen first slice) and when I validate them; if this message doesn't say, ask me. The session ends at the sign-off we settle on here; approvals the skills need along the way don't end it.
 
 1. **Check this really is a fresh start.** If the project already has active work, such as approved requirements or design docs or work in progress, stop and say so before anything else: that's a return to a project, which `orient` handles. Restarting on top of it is my call, not yours.
 2. **Gather the sources.** Read the project's instructions and existing docs, my intent, research and spike answers. For a rebuild, include each earlier attempt (its system, documents, postmortem, salvageable parts, known gaps and reference data); an earlier attempt's documents are sources to learn from, not docs to keep in sync. Inventory the sources before extracting their distinct lessons, requirements, hard cases and open questions. Use read-only sub-agents for large sources if available; reconcile their findings yourself. Name unread material rather than implying coverage.
