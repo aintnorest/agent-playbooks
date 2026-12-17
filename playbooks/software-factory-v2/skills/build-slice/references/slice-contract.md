@@ -1,6 +1,6 @@
 # Slice contract
 
-Write this in the scratch journal before any code. It is the shared behavioral authority, not another design-document stack. Make it self-contained: the test writer receives this contract, not the implementation or an implementation-derived explanation.
+Write this in the scratch journal before any code, starting from the slice's contract in the idea if the person signed one off. It is the shared behavioral authority, not another design-document stack. Make it self-contained: the test writer receives this contract, not the implementation or an implementation-derived explanation.
 
 - **Identity and outcome:** idea and slice, agreed one-line exit state, intended user or data outcome, and the decided requirements it serves. Include the relevant requirements themselves, not only links.
 - **Boundaries:** allowed files or areas, data shapes and external interfaces, invariants and compatibility obligations, failure behavior, and what is out of scope. For multiple implementers, name each area's ownership and the exact shared interface before dispatch.
