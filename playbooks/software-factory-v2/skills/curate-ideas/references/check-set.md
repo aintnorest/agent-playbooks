@@ -12,6 +12,6 @@ For a large set, give read-only sub-agents groups of documents and the vision. S
 
 Reconcile their findings against the sources yourself. Follow cross-group references and compare shared requirements and decisions across groups; group-local reviews alone aren't a whole-set check. Without sub-agents, do these reads yourself.
 
-Distinguish incompatible decisions under matching conditions from different scopes, proposals, historical context and valid exceptions. Shared context isn't necessarily duplication; competing copies of a rule are. Don't pick authority by repetition or recency alone.
+Distinguish incompatible decisions under matching conditions from different scopes, proposals, historical context and valid exceptions. Shared context isn't necessarily duplication; competing copies of a rule are. Don't pick authority by repetition or recency alone. A decision record is history, not a competing rule: compare ideas with the rule its `rule-lives-in` names.
 
 Find gaps in known obligations, not opportunities to invent features or demand more detail from raw ideas. Open questions aren't defects. For each finding give all relevant locations, the consequence and the smallest proposed fix; contradictions need both sides. Preserve the person's decisions and require their OK for changes. Report unread files explicitly and don't claim full coverage if any remain unread. Zero supported findings is valid.

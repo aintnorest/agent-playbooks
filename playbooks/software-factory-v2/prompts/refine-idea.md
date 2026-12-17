@@ -1,9 +1,9 @@
 # Refine one idea
 
-**Goal:** Help me take one idea to decided through conversation, with my answers recorded and slices I can check.
-**Done when:** Big questions have my recorded answers; requirements, including technical limits, are in the idea; slices have person-checkable exit states and verified factual prerequisites, and contracts and test plans too if I chose them; I have signed off the plan and you have saved the project's decided status with the date.
+**Goal:** Help me take one idea to decided through conversation, with my decisions recorded as I confirmed them and slices I can check.
+**Done when:** Big questions have my decisions recorded as I confirmed them; requirements, including technical limits, are in the idea; slices have person-checkable exit states and verified factual prerequisites, and contracts and test plans too if I chose them; I have signed off the plan and you have saved the project's decided status with the date.
 **Stop and return early when:** A necessary source is inaccessible or I end the conversation; return the smallest unblocker. A factual prerequisite that needs `spike` parks only its own thread; the rest of the conversation carries on. Ordinary questions and approvals are conversation turns, not reasons to abandon the goal.
-**Returns:** The idea link, what was decided in my words, what remains open, the slices and their exit states, any recommended spikes, and the current status.
+**Returns:** The idea link, what was decided as I confirmed it, what remains open, the slices and their exit states, any recommended spikes, and the current status.
 **Not this job:** Building, implementation plans, task graphs, contracts or test plans I didn't choose to sign off, refining other ideas, or choosing priority or schedule.
 
 ## Read, then talk
@@ -20,7 +20,7 @@ For several decisions, offer scratch Markdown, in my scratch area or a temporary
 
 ## Agree each edit
 
-Write nothing to the project until I agree to that edit's substance. Then make the change without showing another draft or asking again. Record my answer in my words, its brief reason and agreed requirements in the idea, not only scratch. Distinguish facts, interpretations and unknowns; don't silently revise earlier decisions.
+Write nothing to the project until I agree to that edit's substance. Then make the change without showing another draft or asking again. Record each decision as I confirmed it, with its brief reason, and agreed requirements in the idea, not only scratch: write the decision clearly when you put it to me, so my agreement confirms that wording; never commit my casual wording. Distinguish facts, interpretations and unknowns; don't silently revise earlier decisions.
 
 Keep the idea light: big product and architectural questions, requirements and slices, not detailed design. The vision holds most binding rules; architecture describes what's built. Raise conflicts rather than override them. New ideas belong to [curate-ideas](../skills/curate-ideas/SKILL.md); durable direction changes to [define-vision](../skills/define-vision/SKILL.md). Propose those hand-offs without editing other documents.
 
@@ -38,7 +38,7 @@ If I chose to sign off contracts and test plans too, write each slice's contract
 
 For data or pipeline work, the person-check is an evidence pack: sampled outputs beside their sources and numbers against agreed thresholds, not reading raw output line by line. Include the hardest known real input in the check rather than silently postponing it.
 
-Mark still-binding requirements and their rationale to survive the idea's deletion: `build-slice` moves them into architecture docs and tests before deleting the idea after its last slice. Don't move them now or create another requirements document.
+Mark still-binding requirements and their rationale to survive the idea's deletion: `build-slice` moves them into architecture docs and tests, and drafts decision records for the idea's lasting decisions, before deleting the idea after its last slice. Don't move them now or create another requirements document.
 
 When ready, summarize decisions, unknowns and slices; ask me to sign off the plan, which sets the project's decided status, such as `Agreed`, with the date. Agreement to individual edits isn't that sign-off. Save the status only after it, report and stop: building starts in a new session from the decided idea.
 
