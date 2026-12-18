@@ -9,7 +9,7 @@ A decision record keeps why a lasting decision was made, and what was turned dow
 
 It has:
 
-- A header with status, the date the decision was made (the file name's time is the same moment), who decided (the person, or the agent with who accepted it), who drafted it and from which idea (or alongside which vision edit), what it supersedes, and where the rule lives.
+- A header with status, the date the decision was made, who decided (the person, or the agent with who accepted it), who drafted it and from which idea (or alongside which vision edit, or migrated from which old file), what it supersedes, and where the rule lives (one or more documents). The file name uses that date and the time the record was first committed.
 - A one-sentence summary: "For X, we chose A over B, so that C, accepting D."
 - Context, Decision, Alternatives (each with why not), and Consequences.
 

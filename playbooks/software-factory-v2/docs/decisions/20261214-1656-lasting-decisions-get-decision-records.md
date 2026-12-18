@@ -17,7 +17,7 @@ Idea docs hold decisions while the work is in progress and are deleted after the
 
 ## Decision
 
-- A decision gets a record when it sets something later work must follow (an architecture choice, a long-term pattern, or a hard rule with a concrete reason, such as regulation or how data is handled) and a real alternative was turned down, or it would be costly to undo. Answers that only shape one idea, choices about how the work is run, and anything still being iterated on don't.
+- A decision gets a record when it sets something later work must follow (an architecture choice, a long-term pattern, or a hard rule with a concrete reason, such as regulation or how data is handled), and either a real alternative was turned down or it would be costly to undo. Answers that only shape one idea, choices about the working process such as sessions and sign-offs, and anything still being iterated on don't.
 - One file per decision at `docs/decisions/YYYYMMDD-HHMM-<slug>.md`, without running numbers.
 - Product and architecture decisions share one format and one folder. An ADR is the same record for an architecture decision.
 - The vision or an architecture doc states the current rule and is always the one to follow; reviewers judge changes against it. The record keeps the reasons and the options turned down. Once accepted, what it says never changes; it can be moved, renamed or reformatted as long as its meaning stays the same and links to it are updated. A change of mind is a new record that supersedes it.
