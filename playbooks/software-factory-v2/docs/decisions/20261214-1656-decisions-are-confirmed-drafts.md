@@ -1,5 +1,5 @@
 ---
-status: Proposed
+status: Accepted
 date: 2026-12-14
 decided-by: Chris
 drafted-by: agent, from idea "Decisions and session sign-offs" (deleted in e1ad712)
