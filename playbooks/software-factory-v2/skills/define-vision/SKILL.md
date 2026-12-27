@@ -15,7 +15,7 @@ description: Create or sharpen a small, durable product vision in conversation w
 
 Read the [process](../../process.md) and follow the standing [communication instruction](../../standing/user-communication.md); read it if it is not already loaded. If these links don't resolve, both live under `~/development/projects/agent-playbooks/playbooks/software-factory-v2/` in a local checkout.
 
-Read the existing vision and relevant repository instructions, idea docs, supplied sources and decision records before asking questions. If the project still has heavy docs (requirements, system designs), read them as sources; converting them is `migrate-docs`. For a rebuild, read the old system's lessons and postmortem: carry forward durable principles, not its implementation by default. Distinguish the person's decisions from your interpretations and claims the evidence does not establish; when another document claims a vision decision the vision doesn't record, raise it.
+Read the existing vision and relevant repository instructions, idea docs, supplied sources and product decisions before asking questions. If the project still has heavy docs (requirements, system designs), read them as sources; converting them is `migrate-docs`. For a rebuild, read the old system's lessons and postmortem: carry forward durable principles, not its implementation by default. Distinguish the person's decisions from your interpretations and claims the evidence does not establish; when another document claims a vision decision the vision doesn't record, raise it.
 
 Use the existing vision's location, or `docs/product-vision.md` if none exists. State that call; do not create competing versions.
 
@@ -33,7 +33,7 @@ Use short sections in the project's own language; these are content areas, not a
 
 - **What it is:** why the product exists and what better situation it creates.
 - **Who it serves and why:** target users and their underlying problems, separate from proposed solutions.
-- **Principles:** durable product-wide rules, with a brief reason where useful. This is the home of most rules that bind future work; each should help choose between real alternatives.
+- **Principles:** durable product-wide rules, with a brief reason where useful. Rules for a single feature belong in the product decisions, not here. Each should help choose between real alternatives.
 - **Boundaries and non-goals:** meaningful directions the product will not take, not work you decided to postpone.
 - **Success signals:** observable, lasting outcomes that distinguish improvement from failure, not feature acceptance or delivery targets.
 
@@ -41,4 +41,4 @@ Keep it readable in a few minutes. Features, product requirements and technical 
 
 ## Show, then save
 
-Show the complete draft and ask for the person's OK to save it. If the change is a decision that qualifies for a record under the process and doesn't come from an idea in progress, draft its [decision record](../../templates/decision-record.md) and show it with the draft for the same OK; a decision from an idea in progress stays in that idea until it's retired. If they request changes, show the revised draft for OK; do not silently change agreed content. Save only the accepted text, and its accepted record, keeping the file's existing conventions, such as its header and the section headings other documents link to. Report the path, the substantive changes and any documents that cite the vision and may now need updating, without editing them; then stop and do not start the next step.
+Show the complete draft and ask for the person's OK to save it. If the change doesn't come from an idea in progress and it makes an entry in the [product decisions](../../templates/product-decisions.md) out of date, or turns down an option worth keeping under the process, draft that edit and show it with the draft for the same OK; a decision from an idea in progress stays in that idea until it's retired. If they request changes, show the revised draft for OK; do not silently change agreed content. Save only the accepted text, and any accepted product decision edits, keeping the file's existing conventions, such as its header and the section headings other documents link to. Report the path, the substantive changes and any documents that cite the vision and may now need updating, without editing them; then stop and do not start the next step.

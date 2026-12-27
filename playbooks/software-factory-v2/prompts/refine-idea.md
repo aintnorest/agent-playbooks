@@ -10,7 +10,7 @@
 
 Read the [process](../process.md) and follow [user-communication](../standing/user-communication.md); read that instruction if it isn't already loaded. If links don't resolve, use the same paths under `~/development/projects/agent-playbooks/playbooks/software-factory-v2/` in a local checkout. After compaction, re-read this prompt, the idea and the recorded answers before continuing; don't infer approval from a summary.
 
-Before the first turn, read the project's instructions, idea, vision, related ideas, relevant architecture and code, and research; after that, look only as far as each turn needs, then talk to me. Re-check any outside claim a decision rests on if it may be out of date. Follow existing document and status conventions. Research freely, using read-only sub-agents if available. Make and state your own calls; product choices, priority and schedule are mine, including “not now” or “later.”
+Before the first turn, read the project's instructions, idea, vision, related ideas, the product decisions for the features it touches, relevant architecture and code, and research; after that, look only as far as each turn needs, then talk to me. Re-check any outside claim a decision rests on if it may be out of date. Follow existing document and status conventions. Research freely, using read-only sub-agents if available. Make and state your own calls; product choices, priority and schedule are mine, including “not now” or “later.”
 
 In your first turn, say what this session hands over and, unless I've said, ask how far planning goes before I sign it off: only the decisions and slices, or also each slice's contract and test plan. The session ends at that sign-off.
 
@@ -20,9 +20,9 @@ For several decisions, offer scratch Markdown, in my scratch area or a temporary
 
 ## Agree each edit
 
-Write nothing to the project until I agree to that edit's substance. Then make the change without showing another draft or asking again. Record each decision as I confirmed it, with its brief reason, and agreed requirements in the idea, not only scratch: write the decision clearly when you put it to me, so my agreement confirms that wording; never commit my casual wording. Distinguish facts, interpretations and unknowns; don't silently revise earlier decisions.
+Write nothing to the project until I agree to that edit's substance. Then make the change without showing another draft or asking again. Record each decision as I confirmed it, with its brief reason, and agreed requirements in the idea, not only scratch: write the decision clearly when you put it to me, so my agreement confirms that wording; never commit my casual wording. Mark each decision as product or architecture, by the process's test, and split one that's both. If one changes a product decision already on file, say so and link that entry. Distinguish facts, interpretations and unknowns; don't silently revise earlier decisions.
 
-Keep the idea light: big product and architectural questions, requirements and slices, not detailed design. The vision holds most binding rules; architecture describes what's built. Raise conflicts rather than override them. New ideas belong to [curate-ideas](../skills/curate-ideas/SKILL.md); durable direction changes to [define-vision](../skills/define-vision/SKILL.md). Propose those hand-offs without editing other documents.
+Keep the idea light: big product and architectural questions, requirements and slices, not detailed design. The vision holds product-wide principles, the product decisions hold each feature's rules, and architecture describes what's built. Raise conflicts rather than override them. New ideas belong to [curate-ideas](../skills/curate-ideas/SKILL.md); durable direction changes to [define-vision](../skills/define-vision/SKILL.md). Propose those hand-offs without editing other documents.
 
 When the idea includes user-facing UI, ask me whether I want to approve a mockup before it's built or would rather see something working and refine it; record my answer in the idea. For interaction or UI choices still hard to judge, prepare disposable mockups in scratch with several different variants; label simulations. These are your work, not project changes. Let me choose before linking only the chosen variant from the idea with my agreement; mockups aren't proof.
 
@@ -38,7 +38,7 @@ If I chose to sign off contracts and test plans too, write each slice's contract
 
 For data or pipeline work, the person-check is an evidence pack: sampled outputs beside their sources and numbers against agreed thresholds, not reading raw output line by line. Include the hardest known real input in the check rather than silently postponing it.
 
-Mark still-binding requirements and their rationale to survive the idea's deletion: `build-slice` moves them into architecture docs and tests, and drafts decision records for the idea's lasting decisions, before deleting the idea after its last slice. Don't move them now or create another requirements document.
+Mark still-binding requirements and their rationale to survive the idea's deletion: `build-slice` moves them into architecture docs and tests, and drafts the idea's lasting product decisions and architecture decision records, before deleting the idea after its last slice. Don't move them now or create another requirements document.
 
 When ready, summarize decisions, unknowns and slices; ask me to sign off the plan, which sets the project's decided status, such as `Agreed`, with the date. Agreement to individual edits isn't that sign-off. Save the status only after it, report and stop: building starts in a new session from the decided idea.
 
