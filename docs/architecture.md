@@ -7,7 +7,7 @@ revision: arch-r1
 
 ## Status
 
-This document records the repository-wide foundations of `agent-playbooks`: how playbook packages are laid out, released, and loaded. Every playbook works on its own in OMP sessions the developer starts; a supervising environment, such as Orch, is an optional enhancement that loads the same packages. Each package's internal architecture is owned by that package's own `docs/architecture.md`.
+This document records the repository-wide foundations of `agent-playbooks`: how playbook packages are laid out, released, and loaded. Every playbook works on its own in OMP sessions the developer starts; a supervising environment, such as Orch, is an optional enhancement that loads the same packages. Each package's internal architecture is owned by that package's own `docs/architecture.md`. No playbook is packaged today, so the packaging, loading, and release rules here apply to the next one that is; see Current scope.
 
 ## Imposed constraints
 
@@ -34,10 +34,11 @@ This document records the repository-wide foundations of `agent-playbooks`: how 
 One Git repository holds every playbook, each as its own self-contained OMP extension package, so one checkout tests and releases them together while each loads alone. Paths verified by listing the repository root and `playbooks/`, and remote tags with `git ls-remote`:
 
 - `playbooks/<name>/` — one OMP extension package per playbook. Its `package.json` `name` is the playbook's permanent identity and matches the directory name; a renamed package is a different playbook to anything that records the name.
-  - `playbooks/software-factory/` [EXISTS] — the Software Factory playbook.
+  - `playbooks/software-factory-v2/` [EXISTS] — the Software Factory playbook: plain Markdown used by path, not a package.
+  - `playbooks/knowledge-base/` [EXISTS] — the planned knowledge-base playbook; only its draft product vision so far.
 - `core/` [PROPOSED] — shared machinery and guidance, created only when a second playbook needs something the first already has.
 - `docs/` [EXISTS] — this repository's own product vision, architecture, and working notes; nothing here is loaded at runtime.
-- Root files shared by every package: `README.md` [EXISTS] (consumer install, upgrade, and local-checkout steps, plus contributor workflow), `lefthook.yml` [EXISTS], `mise.toml` [EXISTS] and `mise.lock` [EXISTS] (maintainer tool pins and tasks), `.rumdl.toml` [EXISTS], and `LICENSE` [EXISTS].
+- Root files shared by every package: `README.md` [EXISTS] (how to use each playbook, plus contributor workflow), `lefthook.yml` [EXISTS], `mise.toml` [EXISTS] and `mise.lock` [EXISTS] (maintainer tool pins and tasks), `.rumdl.toml` [EXISTS], and `LICENSE` [EXISTS].
 
 ## Boundaries and dependency rules
 
@@ -45,14 +46,14 @@ One Git repository holds every playbook, each as its own self-contained OMP exte
 - **Playbooks do not depend on each other.** When two playbooks need the same rule or program, it moves into core; it is never copied by hand.
 - **Packages never name a supervising environment.** Supervisor-specific glue lives in the supervisor; packages meet the generic rules under Supervised sessions instead.
 - **Packages hold method only.** Facts about a consuming project stay in that project, and no package names a consuming repository.
-- **Loading decides where a package runs; a marker decides whether its gates act.** OMP rebinds every extension into every session in the process, so each hook checks the session repository for its playbook's own marker file before acting; tools are not gated. Software Factory's marker is the consumer's `docs/user-approvals.json`.
-- **Agent and skill names are unique across all packages.** New playbooks prefix theirs with the playbook name; Software Factory keeps its unprefixed names because its run history is found by agent name.
+- **Loading decides where a package runs; a marker decides whether its gates act.** OMP rebinds every extension into every session in the process, so each hook checks the session repository for its playbook's own marker file before acting; tools are not gated.
+- **Agent and skill names are unique across all packages.** New playbooks prefix theirs with the playbook name; Software Factory's skills are unprefixed.
 
 ## Loading
 
 A consuming repository declares one playbook or none. Every path loads the same package directory from a committed revision.
 
-- **Hand-started sessions: pinned release through mise.** The repository's committed `mise.toml` pins a release of this repository as a mise tool named for the playbook. mise installs the tagged archive, writes an OMP settings overlay naming the package by absolute path, and exports that overlay to OMP while the shell is inside the repository, including subdirectories and in-repository worktrees. The developer's global `extensions:` list stays empty, so a repository with no declaration loads no playbook. The root README holds the snippet and setup steps. Tradeoff: OMP started without mise's environment loads no playbook, silently; the `AGENTS.md` tripwire makes that visible.
+- **Hand-started sessions: pinned release through mise.** The repository's committed `mise.toml` pins a release of this repository as a mise tool named for the playbook. mise installs the tagged archive, writes an OMP settings overlay naming the package by absolute path, and exports that overlay to OMP while the shell is inside the repository, including subdirectories and in-repository worktrees. The developer's global `extensions:` list stays empty, so a repository with no declaration loads no playbook. The root README holds the snippet and setup steps once a package ships. Tradeoff: OMP started without mise's environment loads no playbook, silently; the `AGENTS.md` tripwire makes that visible.
 - **Playbook authors** point one consuming repository at a live checkout through an uncommitted `mise.local.toml` override, never by editing the committed pin.
 - **Package OMP settings travel with the package.** OMP settings a playbook's agents need live in the package's `omp-settings.yml`, never in the developer's global configuration and never `extensions`. The install step appends them to the overlay, so they apply only in repositories using that playbook; overlay settings merge with the global configuration key by key, and only arrays such as `extensions:` replace it.
 - **Sessions a supervising environment starts** load the package explicitly from the supervisor's own pinned copy, so the repository's mise pin and overlay do not apply; the supervisor chooses the playbook and applies `omp-settings.yml` itself. The tripwire still works wherever the root `AGENTS.md` loads.
@@ -77,14 +78,14 @@ The build copies everything a playbook uses from core — generated agents, skil
 ## Releases and versioning
 
 - **A release is a Git tag of this repository.** Every loader consumes committed revisions only, never a working tree or plugin cache.
-- **Each playbook is tagged separately, as `<name>-v<version>`**, so a consumer is offered only its own playbook's releases and each version number keeps its meaning; the cost is a different install-snippet URL per playbook. Software Factory's existing tags are bare `v<version>`; see Current scope.
+- **Each playbook is tagged separately, as `<name>-v<version>`**, so a consumer is offered only its own playbook's releases and each version number keeps its meaning; the cost is a different install-snippet URL per playbook. The bare tags `v1.0.0` and `v1.1.0` are releases of the removed Software Factory package; they stay because consumers pin them.
 - **Each package's `VERSION` owns its release number**, following Semantic Versioning: a change that makes a previously valid consumer input or reader invalid bumps the major number, an additive contract change bumps the minor number, and anything else bumps the patch number. Only a major release ships a guided migration, in the package's `guides/migrations/`; minor and patch upgrades need at most the current install snippet from the root README.
-- **Documented formats are consumer contracts, whoever reads them.** Agents and supervising environments may read the same formats; for Software Factory these include its document-status frontmatter, implementation-plan task graph, developer-request call arguments, developer-approval record, and read-only hash command. Each stays owned where the package defines it, and breaking one follows the versioning rule above.
+- **Documented formats are consumer contracts, whoever reads them.** Agents and supervising environments may read the same formats. Each stays owned where the package defines it, and breaking one follows the versioning rule above.
 
 ## Build, checks, and gates
 
-- Root `lefthook.yml` runs each package's checks: pre-commit regenerates and checks every package's generated content; pre-push runs every package's tests and real-OMP load check, then lints all maintained Markdown. A new package adds its commands there. Hooks are local and skippable; there is no hosted continuous integration.
-- Markdown is checked by rumdl, pinned in the root `mise.toml` and `mise.lock` and configured by the root `.rumdl.toml`; generated skills are excluded and checked through their sources.
+- Root `lefthook.yml` lints all maintained Markdown before a push. A new package adds its own commands there: pre-commit regenerates and checks its generated content, and pre-push runs its tests and real-OMP load check. Hooks are local and skippable; there is no hosted continuous integration.
+- Markdown is checked by rumdl, pinned in the root `mise.toml` and `mise.lock` and configured by the root `.rumdl.toml`; a package's generated skills are excluded there and checked through their sources.
 
 ## Conventions
 
@@ -123,7 +124,5 @@ The build copies everything a playbook uses from core — generated agents, skil
 
 ## Current scope
 
-- **One playbook, no core.** `playbooks/software-factory/` is the only package. Changes when a second playbook is started; the knowledge-base playbook is next.
-- **Software Factory releases use bare `v<version>` tags.** It moves to `software-factory-v<version>` at its first release after a second playbook ships a release; consumers pick up the new tag URL from the root README's install snippet when they upgrade.
-- **Released Software Factory does not yet meet the supervised-session rules.** The repository's Software Factory package meets them, but release 1.2.0 still requires every task worktree under `<repo-root>/.worktrees/` and has no default-branch guard, so pinned 1.2.0 cannot run plan execution in a supervised session that does not hold the main checkout. Changes when Software Factory ships its next release.
-- **Friction review reads one OMP sessions directory.** A supervising environment may keep each session's transcripts elsewhere. Changes when friction review must cover supervised sessions.
+- **No packages, no core.** The first Software Factory was an OMP package and has been removed; its last version is at commit `dca981c`. Changes when a playbook ships as a package.
+- **Software Factory is outside the packaging rules.** It is written for any harness and read by path from a local checkout, so it has no pin, release, or enforcement hooks, and an edit reaches every project that uses it. Changes if it is packaged.

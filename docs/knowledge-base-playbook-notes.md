@@ -86,7 +86,7 @@ All names use the `kb-` prefix, as the repository architecture requires for new 
 | `kb-curate-taxonomy-agent` | Apply `TAXONOMY.md` governance: re-evaluate every 25–30 sources, promote watchlist tags at about 5 carriers, demote tags whose clusters never formed, retag, keep the alias map; reject tags not specific to the knowledge base's domain | 11 Taxonomy and 8 Taxonomy-gap log entries; 4 promotions; `kb-ml-99b`, `kb-ml-q6v`; the `llm-code-testing` choice | Changes tags and `TAXONOMY.md` only; promotions below the threshold and new tags go to the developer |
 | `kb-audit-agent` (read-only) | Check a set of pages against one rule and return per-page JSON verdicts | The 2026-09-28 audit: 6 batches of about 43 dossiers, verdicts clean/update/delete | Finds problems; repairs are a separate step |
 
-The main-session skill is **`kb-orchestrate-batch`**, with no agent, like `orchestrate-factory`. It carries the two instructions the developer now repeats every batch: every worker loads the playbook's method and the knowledge base's own facts before writing, and only the coordinator decides vault content. It runs a batch:
+The main-session skill is **`kb-orchestrate-batch`**, with no agent, like the first Software Factory's `orchestrate-factory` (removed; last version at commit `dca981c`). It carries the two instructions the developer now repeats every batch: every worker loads the playbook's method and the knowledge base's own facts before writing, and only the coordinator decides vault content. It runs a batch:
 
 1. Select the sources and get developer approval of the list. This is the single gate.
 2. Dispatch thematic ingest workers that write dossiers and *propose* vault changes.
@@ -104,7 +104,7 @@ Repairs (fixing verified errors, applying audit verdicts) need no agent of their
 
 ## Deterministic checker
 
-**Proposal.** `playbooks/knowledge-base/scripts/check-kb.py` is standard-library Python, exposed as a `check_kb` tool. Its pattern copies `check_doc_status`: a domain program plus a thin tool wrapper.
+**Proposal.** `playbooks/knowledge-base/scripts/check-kb.py` is standard-library Python, exposed as a `check_kb` tool. Its pattern copies `check_doc_status` from the removed first Software Factory (commit `dca981c`): a domain program plus a thin tool wrapper.
 
 It has two modes, because `INGEST.md` forbids repairing pre-existing inconsistencies during an ingest:
 
@@ -144,8 +144,8 @@ The few-gates principle carries over. Proposed gates:
 
 ## Relationship to other playbooks
 
-- **Core.** Skills are authored with `draft-skill` and improved through `review-friction` and `review-skill`. The playbook calls `run_check` for verification and `request_developer` for the gates.
-- **Software playbook.** Its `skill-authoring.md`, `draft-skill`, and `review-skill` each repeat how to look up knowledge-base evidence (lookup order, advisory-only use, search `index.md`/`vault/`/tags, never load the whole corpus). This playbook owns that read contract, or core does once a second consumer needs it, and software links to it. Its fallback URL `https://github.com/aintnorest/knowledge-base` does not match the actual remote `aintnorest/knowledge-base-intelligent-systems`; fix it when the contract moves.
+- **Core.** Skills are authored with `draft-skill` and improved through `review-friction` and `review-skill`. The playbook calls `run_check` for verification and `request_developer` for the gates. All five belonged to the removed first Software Factory (commit `dca981c`) and would have to be brought back or replaced.
+- **Software playbook.** In the removed first Software Factory (commit `dca981c`), `skill-authoring.md`, `draft-skill`, and `review-skill` each repeated how to look up knowledge-base evidence (lookup order, advisory-only use, search `index.md`/`vault/`/tags, never load the whole corpus). This playbook owns that read contract, or core does once a second consumer needs it, and software links to it. If that text is brought back, its fallback URL `https://github.com/aintnorest/knowledge-base` needs fixing: the actual remote is `aintnorest/knowledge-base-intelligent-systems`.
 - **First-hand findings from your own projects.** Seven pages in this KB's `vault/` directory record what you learned building GSL (`aintnorest/gsl`, your Rust workflow engine), for example `gate-forced-parroting` and `two-layer-schema-governance`. They cite GSL decision records such as `docs/resume-prompt-decisions.md` V3b instead of dossiers, and they are absent from `log.md`. `professional-growth` is not involved: it only cites GSL as an accomplishment. Decided 2026-10-05: first-hand findings enter through `inbox/` like any source; see "First-hand findings".
 
 ## First-hand findings
