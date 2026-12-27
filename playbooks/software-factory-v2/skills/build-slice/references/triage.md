@@ -2,9 +2,13 @@
 
 Start with one full review round per slice, all selected lenses in parallel and read-only. Reviewers get one candidate; don't change it beneath them. Choose lenses from the repository and changed files, including relevant cross-language or security boundaries, and record why a normally applicable lens was skipped or unavailable. Missing coverage is not a clean review.
 
-## Decide each finding
+## Decide each finding and question
 
 Record in the journal: finding ID, plain-language finding, category (defect, optional improvement or product decision), falsifiable evidence, accepted or rejected, reason for every rejection, assigned correction and its verification result. Preserve IDs on follow-up; combine duplicates only when their cause and correction really match, retaining their original IDs.
+
+Give each consequential reviewer question an ID too, and record its outcome: answered with evidence, taken to the person as a decision, turned into a finding, or accepted as fine for now. Fine for now needs a concrete condition for revisiting it, such as "before the first operation from another feature", written into the architecture doc that owns the area with the slice's docs. Later slices and other sessions read architecture; the scratch journal ends with this session.
+
+Decide the correction a finding needs before checking what the contract allows. When the right correction falls outside the contract's files or a no-restructuring rule, revise the contract or take both options to the person; those limits stop workers editing without asking, they don't choose the fix. A comment, rename or other reading aid doesn't settle a structural problem such as a feature owning what other features depend on: ask the design reviewer or take it to the person.
 
 Record each lens's yield: accepted, rejected and duplicate findings, with the actual reviewer model, so the person can judge its value.
 
