@@ -34,7 +34,7 @@ This document records the repository-wide foundations of `agent-playbooks`: how 
 One Git repository holds every playbook, each as its own self-contained OMP extension package, so one checkout tests and releases them together while each loads alone. Paths verified by listing the repository root and `playbooks/`, and remote tags with `git ls-remote`:
 
 - `playbooks/<name>/` — one OMP extension package per playbook. Its `package.json` `name` is the playbook's permanent identity and matches the directory name; a renamed package is a different playbook to anything that records the name.
-  - `playbooks/software-factory-v2/` [EXISTS] — the Software Factory playbook: plain Markdown used by path, not a package.
+  - `playbooks/software-factory/` [EXISTS] — the Software Factory playbook: plain Markdown used by path, not a package.
   - `playbooks/knowledge-base/` [EXISTS] — the planned knowledge-base playbook; only its draft product vision so far.
 - `core/` [PROPOSED] — shared machinery and guidance, created only when a second playbook needs something the first already has.
 - `docs/` [EXISTS] — this repository's own product vision, architecture, and working notes; nothing here is loaded at runtime.

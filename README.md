@@ -10,7 +10,7 @@ A playbook holds method only. Facts about a particular project, such as its comm
 
 | Playbook | For | Start here |
 | --- | --- | --- |
-| Software Factory | Building software products: a small vision, idea docs refined into slices, and slices built by agents with independent tests, reviews, and your sign-off | [`process.md`](playbooks/software-factory-v2/process.md) |
+| Software Factory | Building software products: a small vision, idea docs refined into slices, and slices built by agents with independent tests, reviews, and your sign-off | [`process.md`](playbooks/software-factory/process.md) |
 
 A knowledge-base playbook is planned; so far it has only a [draft vision](playbooks/knowledge-base/docs/product-vision.md).
 
@@ -18,13 +18,13 @@ A knowledge-base playbook is planned; so far it has only a [draft vision](playbo
 
 It is plain Markdown with nothing to install. Clone this repository to `~/development/projects/agent-playbooks`, the path its files fall back to when a link doesn't resolve, and point a session at the file for the step you want:
 
-- **Returning to a project:** paste the [orient prompt](playbooks/software-factory-v2/prompts/orient.md). It reports where things stand and drafts the next session's goal.
-- **Starting a product or a rebuild:** use the [fresh-start goal](playbooks/software-factory-v2/goals/fresh-start.md).
-- **Shaping an idea:** paste the [refine-idea prompt](playbooks/software-factory-v2/prompts/refine-idea.md).
-- **Building a decided idea:** fill in the [build-slice goal](playbooks/software-factory-v2/goals/build-slice.md).
-- **Fixing a bug:** point the agent at the [fix-bug skill](playbooks/software-factory-v2/skills/fix-bug/SKILL.md).
+- **Returning to a project:** paste the [orient prompt](playbooks/software-factory/prompts/orient.md). It reports where things stand and drafts the next session's goal.
+- **Starting a product or a rebuild:** use the [fresh-start goal](playbooks/software-factory/goals/fresh-start.md).
+- **Shaping an idea:** paste the [refine-idea prompt](playbooks/software-factory/prompts/refine-idea.md).
+- **Building a decided idea:** fill in the [build-slice goal](playbooks/software-factory/goals/build-slice.md).
+- **Fixing a bug:** point the agent at the [fix-bug skill](playbooks/software-factory/skills/fix-bug/SKILL.md).
 
-[`process.md`](playbooks/software-factory-v2/process.md) lists every step and where work enters. Add [user-communication](playbooks/software-factory-v2/standing/user-communication.md) to your harness's personal instructions so it applies to every session.
+[`process.md`](playbooks/software-factory/process.md) lists every step and where work enters. Add [user-communication](playbooks/software-factory/standing/user-communication.md) to your harness's personal instructions so it applies to every session.
 
 Sessions read the files from your checkout, so an edit here reaches every project that uses them.
 
