@@ -22,8 +22,26 @@ Wait for this return and resolve gaps before implementation dispatch. A runnable
 
 ## Reviewer — one narrow lens per child
 
-**Goal:** Read-only review of this integrated candidate through the assigned lens. Supply base-to-candidate diff and identity, changed paths, vision, relevant product decisions, governing idea requirements, contract, applicable repository rules, checks and proof results. Read connected callers, lifecycle and data flow beyond the diff to confirm or disprove findings; UI lenses also receive reference screens or the approved mockup; the security lens also receives the assets, trust boundaries and attacker capabilities at stake. If the idea was retired, supply its replacement architecture requirements and product decisions. Assign the role's review skill, not a package-specific path.
-**Done when:** All changed files within the lens and necessary connected boundaries are inspected, or explicit coverage limits explain what was not inspected. Use a different model family from implementers where available; record each reviewer's actual model and say when unavailable.
-**Stop and return early when:** Necessary source or context is inaccessible, or a product question prevents a supported conclusion; finish other supported checks and report the limit.
-**Returns:** The report defined by the [code review contract](code-review.md): findings with stable IDs, severity, file:line, what is wrong, why it matters, falsifiable evidence (reproducer, reachable counterexample, violated invariant or concrete path), and the smallest useful correction; checks actually run, questions, coverage limits and a lens-scoped verdict with reasons. Zero findings is valid, not certification.
-**Not this job:** Editing, fixing, changing requirements, broadening to other lenses, running unassigned suites or authorizing another review round. Accepted repairs go to implementers.
+Use this for every review: in a build, for a bug fix, or when the person asks for the reviewers on a branch or pull request. Choose the lenses from [build-slice step 5](../SKILL.md), and a different model family from the implementers where available. Fill in the template once, then change only the lens skill, prefix and last line for each reviewer. The lens skill and the [code review contract](code-review.md) already hold the five parts, the method, the limits and the report format, so don't repeat them.
+
+```text
+Review one change through one lens. Follow the lens skill and the code review contract it names.
+
+- Lens skill:
+- Finding prefix:
+- Repository, checked out at the candidate:
+- Change (base..candidate), or the paths to review if there is no change:
+- Commit messages and full diff of that change, saved to a file:
+- What it's meant to do (idea and slice contracts, or the pull request or request):
+- Project rules (instructions, vision, product decisions, architecture docs, design system):
+- Decisions the documents above don't record (who, when, what), or none:
+- Findings already triaged (where), or none:
+- Checks already run (command, commit, result):
+- Checks you may run, or none:
+- Other lenses running:
+- Only this lens needs (approved mockup or reference screens for UI; assets, trust boundaries and attacker capabilities for security, where no document states them):
+```
+
+Always save the diff: many reviewers can't run git, and without it they can't tell what the change added or removed. Fill the rest with facts and paths. Leave out suspected problems, places to look and areas to emphasise: they pull a reviewer towards what you already thought of. Note your own suspicions in the journal before dispatch and compare them with the reports; ask the owning lens about any that nobody covered. If the idea was retired, name the architecture docs and product decisions that replaced it.
+
+Reviewers never fix, change requirements or authorise another round. Accepted repairs go to implementers.

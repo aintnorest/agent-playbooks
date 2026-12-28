@@ -23,6 +23,7 @@ It is plain Markdown with nothing to install. Clone this repository to `~/develo
 - **Shaping an idea:** paste the [refine-idea prompt](playbooks/software-factory/prompts/refine-idea.md).
 - **Building a decided idea:** fill in the [build-slice goal](playbooks/software-factory/goals/build-slice.md).
 - **Fixing a bug:** point the agent at the [fix-bug skill](playbooks/software-factory/skills/fix-bug/SKILL.md).
+- **Reviewing a branch or pull request:** ask for the reviewers and point the agent at the [reviewer hand-off](playbooks/software-factory/skills/build-slice/references/role-hand-offs.md). It says which reviewers to run and what to give each one.
 
 [`process.md`](playbooks/software-factory/process.md) lists every step and where work enters. Add [user-communication](playbooks/software-factory/standing/user-communication.md) to your harness's personal instructions so it applies to every session.
 

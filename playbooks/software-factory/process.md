@@ -75,7 +75,7 @@ What matters is when the content enters the agent's context, whether it survives
 
 ## Goals and hand-offs
 
-Every session goal, skill and sub-agent hand-off states five parts: **Goal; Done when; Stop and return early when; Returns; Not this job.** A harness goal feature such as `/goal` keeps a session going, and its done-when is what that judgment is made against. Sub-agents get theirs in the hand-off, because they have no goal feature of their own.
+Every session goal, skill and sub-agent hand-off states five parts: **Goal; Done when; Stop and return early when; Returns; Not this job.** A harness goal feature such as `/goal` keeps a session going, and its done-when is what that judgment is made against. Sub-agents get theirs in the hand-off, because they have no goal feature of their own; a reviewer's are in the lens skill its hand-off names.
 
 ## Changing the process
 
