@@ -39,6 +39,7 @@ Fail-first may be waived for already-satisfied behaviour or a pure refactor; jus
 Return to the orchestrator:
 
 - Test paths and names mapped to contract items and proof items, with the fault each protects against; name uncovered items and non-automated proof work.
+- For each expected outcome, the contract passage it comes from, quoted, and any calculation, fixture or domain law used to get from one to the other. For existing behaviour that must stay the same, cite where it's defined instead. If neither settles the outcome, return a question instead of asserting one.
 - Baseline revision/workspace, exact command, relevant configuration, results and failure excerpts showing why each missing-behaviour check is red. Distinguish execution from reasoning and checks not run.
 - Oracle-validation evidence and any justified fail-first exceptions.
 - Contract ambiguities as concrete questions, remaining prerequisites and double/boundary limits. Leave implementation and later green/product proof to their owners.

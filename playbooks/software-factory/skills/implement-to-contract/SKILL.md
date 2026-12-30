@@ -35,6 +35,6 @@ Read [repair diagnosis](references/tests-and-repairs.md#diagnose-before-repairin
 
 ## Return to the orchestrator
 
-Return changed files, what changed and why, workspace location and uncommitted state. For each assigned proof item, state what you believe is met with its exact evidence, what remains unproven, or what contradicts it. Unit tests alone don't prove a running-product or real-data claim; the orchestrator owns final proof.
+Return changed files, what changed and why, workspace location and uncommitted state. List each technical choice the contract didn't settle that affects stored data, interfaces, dependencies, failure handling or later work: what you chose, the alternative and why. Write `None` if there were none. Product choices are still questions to return, not choices to make. For each assigned proof item, state what you believe is met with its exact evidence, what remains unproven, or what contradicts it. Unit tests alone don't prove a running-product or real-data claim; the orchestrator owns final proof.
 
 List only checks actually run, with commands, tested revision or working-tree state, relevant configuration and results; distinguish failures, skips and unavailable checks. Name what you couldn't check, remaining risks and open questions, using `None` when empty. Stop your task processes and relinquish writes; preserve the workspace for integration. Don't start another slice or a review round.
