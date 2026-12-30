@@ -21,7 +21,7 @@ Use a worktree or the harness's private clone when available; use only the assig
 
 ## Build, then check
 
-Follow existing patterns, including design-system components, tokens and conventions before adding new ones. Implement the whole assigned behaviour, not just the visible examples. Stay inside the contract's files and scope; return a request with the needed files or interface change and why, rather than expanding either yourself.
+Follow existing patterns, including design-system components, tokens and conventions before adding new ones. Implement the whole assigned behaviour, not just the visible examples. Don't special-case tests to make them pass. Stay inside the contract's files and scope; return a request with the needed files or interface change and why, rather than expanding either yourself.
 
 Write for a reader new to the code. Name files, functions and values for what they do, in the project's terms for its concepts. Give a file a one- or two-line header when its name doesn't say its whole job. Comment why non-obvious code is written as it is, including compact syntax a reader must decode, ordering obligations and chosen values; obvious code needs no comment. Split a file by area once it covers several.
 
@@ -35,6 +35,6 @@ Read [repair diagnosis](references/tests-and-repairs.md#diagnose-before-repairin
 
 ## Return to the orchestrator
 
-Return changed files, what changed and why, workspace location and uncommitted state. List each technical choice the contract didn't settle that affects stored data, interfaces, dependencies, failure handling or later work: what you chose, the alternative and why. Write `None` if there were none. Product choices are still questions to return, not choices to make. For each assigned proof item, state what you believe is met with its exact evidence, what remains unproven, or what contradicts it. Unit tests alone don't prove a running-product or real-data claim; the orchestrator owns final proof.
+Return changed files, what changed and why, workspace location and uncommitted state. List each technical choice the contract didn't settle that affects stored data, interfaces, dependencies, failure handling or later work: what you chose, the alternative and why. Write `None` if there were none. Product choices are still questions to return, not choices to make. List any code that recognises a test's inputs, fixtures or environment instead of implementing the behaviour, with its location, or write `None`. For each assigned proof item, state what you believe is met with its exact evidence, what remains unproven, or what contradicts it. Unit tests alone don't prove a running-product or real-data claim; the orchestrator owns final proof.
 
 List only checks actually run, with commands, tested revision or working-tree state, relevant configuration and results; distinguish failures, skips and unavailable checks. Name what you couldn't check, remaining risks and open questions, using `None` when empty. Stop your task processes and relinquish writes; preserve the workspace for integration. Don't start another slice or a review round.

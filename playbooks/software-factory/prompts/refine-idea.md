@@ -40,6 +40,8 @@ For data or pipeline work, the person-check is an evidence pack: sampled outputs
 
 Mark still-binding requirements and their rationale to survive the idea's deletion: `build-slice` moves them into architecture docs and tests, and drafts the idea's lasting product decisions and architecture decision records, before deleting the idea after its last slice. Don't move them now or create another requirements document.
 
+Before asking me to sign off, give a fresh read-only sub-agent only the idea doc and what it links to, not our conversation. Have it explain the idea and each slice back, then list what a builder would have to guess, with locations. Drop implementation details the builder can settle. Bring me the gaps that need my decision, and propose edits for the rest.
+
 When ready, summarize decisions, unknowns and slices; ask me to sign off the plan, which sets the project's decided status, such as `Agreed`, with the date. Agreement to individual edits isn't that sign-off. Save the status only after it, report and stop: building starts in a new session from the decided idea.
 
 ## Idea to refine
